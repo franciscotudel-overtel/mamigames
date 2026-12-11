@@ -20,7 +20,7 @@
   async function pickPhoto() {
     if (src === 'web') {
       try { return await preload(`https://picsum.photos/1000/1000?random=${Date.now()}`); }
-      catch (e) { $('menu-msg').textContent = ''; flash('Sin conexión: uso una de tus fotos'); }
+      catch (e) { $('menu-msg').textContent = ''; flash(I18N.t('puzzle.sinConexion')); }
     }
     if (!fotos.length) return null;
     let c = fotos.filter(f => f !== lastFoto); if (!c.length) c = fotos;
@@ -109,14 +109,14 @@
     $('loading').hidden = false;
     const url = await pickPhoto();
     $('loading').hidden = true;
-    if (!url) { $('menu').hidden = false; flash('No hay fotos. Pon imágenes en games/puzzle/fotos y ejecuta actualizar.bat'); return; }
+    if (!url) { $('menu').hidden = false; flash(I18N.t('puzzle.sinFotos')); return; }
     img = url; build(url); shuffle(); layout(); locked = false;
   }
   function win() {
     solved = true; clearInterval(timer); timer = null;
     tiles[n * n - 1].classList.add('show');
     const s = Math.round((Date.now() - t0) / 1000);
-    $('win-text').textContent = `${moves} movimientos · ${fmt(s)}` + (hints ? ` · ${hints} pista${hints > 1 ? 's' : ''}` : '');
+    $('win-text').textContent = I18N.t('puzzle.nMov', { n: moves }) + ' · ' + fmt(s) + (hints ? ' · ' + I18N.t('puzzle.nPista', { n: hints }) : '');
     setTimeout(() => $('win').hidden = false, 1200);
   }
 

@@ -5,6 +5,7 @@
   const PTS = { 1: 11, 3: 10, 12: 4, 11: 3, 10: 2 };
   const NUMS = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12];
   const FAST = new URLSearchParams(location.search).has('fast');
+  const tt = (k, p) => I18N.t(k, p);
   const sleep = ms => new Promise(r => setTimeout(r, FAST ? 1 : ms));
   const store = { get(k, d) { try { return localStorage.getItem('guinote-' + k) || d; } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('guinote-' + k, v); } catch (e) {} } };
@@ -79,10 +80,11 @@
     if (G) render();
   }
   async function initDecks() {
+    await I18N.ready;
     let lista = []; try { lista = (await (await fetch('cartas.json')).json()).barajas || []; } catch (e) {}
     if (!lista.length) return applyDeck('svg');
     const seg = $('seg-deck'); $('opt-deck').hidden = false;
-    for (const [v, t] of [['svg', '🎨 Dibujadas'], ...lista.map(u => [u, '🖼️ ' + decodeURIComponent(u.split('/').pop().replace(/\.[^.]+$/, ''))])]) {
+    for (const [v, t] of [['svg', tt('guinote.dibujadas')], ...lista.map(u => [u, '🖼️ ' + decodeURIComponent(u.split('/').pop().replace(/\.[^.]+$/, ''))])]) {
       const b = document.createElement('button'); b.dataset.v = v; b.textContent = t; b.onclick = () => applyDeck(v); seg.appendChild(b);
     }
     const saved = store.get('deck', 'svg'); await applyDeck(lista.includes(saved) ? saved : 'svg');
@@ -122,7 +124,8 @@
   function doCante(s, k) {
     G.cantado[k] = true; const p = k === G.trump ? 40 : 20; G.cante[team(s)] += p; return p;
   }
-  const who = s => s === 0 ? 'Tú' : mode === 2 ? 'La máquina' : s === 2 ? 'Tu compañero' : 'Un rival';
+  const who = s => tt(s === 0 ? 'guinote.who.you' : mode === 2 ? 'guinote.who.machine' : s === 2 ? 'guinote.who.partner' : 'guinote.who.rival');
+  const lc = x => x.charAt(0).toLowerCase() + x.slice(1);
 
   /* ---------- IA ---------- */
   const isMaster = (c, seat) => Object.keys(STR).every(n => STR[n] <= STR[c.n] || G.seen.has(c.s + '-' + n) || G.hands[seat].some(h => h.s === c.s && h.n == n));
@@ -176,16 +179,16 @@
     // marcador
     $('trumpcard').innerHTML = ''; $('trumpcard').appendChild(cardEl(G.trumpCard));
     $('trumpname').textContent = SUITS[G.trump][0].toUpperCase() + SUITS[G.trump].slice(1);
-    $('stockn').textContent = G.stock.length ? `Mazo: ${G.stock.length}` : 'Arrastre';
+    $('stockn').textContent = G.stock.length ? tt('guinote.stock', { n: G.stock.length }) : tt('guinote.drag');
     const hp = t => G.card[t] + G.cante[t] + G.last[t];
-    $('n0').textContent = mode === 4 ? 'Nosotros' : 'Tú'; $('n1').textContent = mode === 4 ? 'Ellos' : 'Máquina';
+    $('n0').textContent = tt(mode === 4 ? 'guinote.nosotros' : 'guinote.tu'); $('n1').textContent = tt(mode === 4 ? 'guinote.ellos' : 'guinote.maquina');
     $('t0').textContent = total[0]; $('t1').textContent = total[1];
-    $('h0').textContent = 'mano ' + hp(0); $('h1').textContent = 'mano ' + hp(1);
+    $('h0').textContent = tt('guinote.hand', { n: hp(0) }); $('h1').textContent = tt('guinote.hand', { n: hp(1) });
     // acciones
     const b = $('btns'); b.innerHTML = '';
     if (G.waiting && G.canAct) {
-      if (canSwap(0)) addBtn(`Cambiar el 7 de ${SUITS[G.trump]}`, () => { doSwap(0); setMsg('Has cambiado el 7 de triunfo.'); render(); });
-      for (const k of cantables(0)) addBtn(`Cantar ${k === G.trump ? 40 : 20} en ${SUITS[k]}`, () => { const p = doCante(0, k); setMsg(`¡Cantas las ${p} en ${SUITS[k]}!`); render(); });
+      if (canSwap(0)) addBtn(tt('guinote.btnSwap', { suit: SUITS[G.trump] }), () => { doSwap(0); setMsg(tt('guinote.swapped')); render(); });
+      for (const k of cantables(0)) addBtn(tt('guinote.btnCante', { p: k === G.trump ? 40 : 20, suit: SUITS[k] }), () => { const p = doCante(0, k); setMsg(tt('guinote.youCante', { p, suit: SUITS[k] })); render(); });
     }
   }
   function addBtn(t, f) { const x = document.createElement('button'); x.className = 't-btn'; x.textContent = t; x.onclick = f; $('btns').appendChild(x); }
@@ -206,7 +209,7 @@
     dealerIdx = (dealerIdx + 1) % seats.length;
     let leader = seats[(dealerIdx + 1) % seats.length], canAct = false;
     $('menu').hidden = true; $('end').hidden = true;
-    render(); setMsg('Reparto hecho. El triunfo es ' + SUITS[G.trump] + '.'); await sleep(900);
+    render(); setMsg(tt('guinote.dealt', { suit: SUITS[G.trump] })); await sleep(900);
     while (G.hands[leader].length) {
       G.trick = []; G.win = -1;
       let seat = leader;
@@ -215,15 +218,15 @@
         G.turnSeat = seat; let card;
         if (seat === 0) {
           G.canAct = canAct && i === 0; G.waiting = true;
-          setMsg(i === 0 ? 'Tu turno: sales tú' : 'Tu turno'); render();
+          setMsg(tt(i === 0 ? 'guinote.yourLead' : 'guinote.yourTurn')); render();
           card = await new Promise(r => { G.waiting = r; });
           G.canAct = false; if (token !== run) return;
         } else {
-          setMsg(`Juega ${who(seat).toLowerCase()}…`); render(); await sleep(650);
+          setMsg(tt('guinote.turn', { who: lc(who(seat)), Who: who(seat) })); render(); await sleep(650);
           if (token !== run) return;
           if (canAct && i === 0) {
-            if (canSwap(seat)) { doSwap(seat); setMsg(`${who(seat)} cambia el 7 de triunfo.`); render(); await sleep(1100); }
-            for (const k of cantables(seat)) { const p = doCante(seat, k); setMsg(`¡${who(seat)} canta las ${p} en ${SUITS[k]}!`); render(); await sleep(1500); }
+            if (canSwap(seat)) { doSwap(seat); setMsg(tt('guinote.aiSwap', { Who: who(seat) })); render(); await sleep(1100); }
+            for (const k of cantables(seat)) { const p = doCante(seat, k); setMsg(tt('guinote.aiCante', { Who: who(seat), p, suit: SUITS[k] })); render(); await sleep(1500); }
           }
           card = aiPlay(seat);
         }
@@ -234,7 +237,7 @@
       }
       const w = bestOf(G.trick).seat; G.win = w; G.turnSeat = -1;
       G.card[team(w)] += G.trick.reduce((a, t) => a + pts(t.card), 0);
-      setMsg(`${who(w)} ${w === 0 ? 'ganas' : 'gana'} la baza`); render(); await sleep(1300);
+      setMsg(w === 0 ? tt('guinote.trickYou') : tt('guinote.trickWho', { Who: who(w) })); render(); await sleep(1300);
       if (token !== run) return;
       G.trick = []; G.win = -1;
       if (G.stock.length) { let s = w; for (let i = 0; i < seats.length; i++) { G.hands[s].push(G.stock.shift()); s = next(s); } }
@@ -246,13 +249,13 @@
   function endHand() {
     const t = [0, 1].map(k => G.card[k] + G.cante[k] + G.last[k]);
     total[0] += t[0]; total[1] += t[1];
-    const nm = mode === 4 ? ['Nosotros', 'Ellos'] : ['Tú', 'La máquina'];
+    const nm = mode === 4 ? [tt('guinote.nosotros'), tt('guinote.ellos')] : [tt('guinote.who.you'), tt('guinote.who.machine')];
     const over = (total[0] >= 101 || total[1] >= 101) && total[0] !== total[1];
-    const row = k => `<b>${nm[k]}</b>: ${G.card[k]} cartas + ${G.cante[k]} cantes + ${G.last[k]} últimas = <b>${t[k]}</b> · total ${total[k]}`;
+    const row = k => tt('guinote.row', { name: nm[k], cards: G.card[k], cante: G.cante[k], last: G.last[k], total: t[k], sum: total[k] });
     $('end-body').innerHTML = row(0) + '<br>' + row(1);
-    if (over) { const w = total[0] > total[1] ? 0 : 1; $('end-title').textContent = w === 0 ? (mode === 4 ? '🏆 ¡Ganáis la partida!' : '🏆 ¡Ganas la partida!') : (mode === 4 ? '😕 Pierdes la partida' : '😕 Gana la máquina'); $('b-next').textContent = 'Nueva partida'; G.over = true; }
-    else { $('end-title').textContent = t[0] > t[1] ? 'Mano para ' + nm[0] : t[0] < t[1] ? 'Mano para ' + nm[1] : 'Mano empatada'; $('b-next').textContent = 'Siguiente mano'; G.over = false; }
-    setMsg('Fin de la mano'); $('end').hidden = false;
+    if (over) { const w = total[0] > total[1] ? 0 : 1; $('end-title').textContent = tt(w === 0 ? (mode === 4 ? 'guinote.winTeam' : 'guinote.winSolo') : (mode === 4 ? 'guinote.loseTeam' : 'guinote.loseSolo')); $('b-next').textContent = tt('guinote.nueva'); G.over = true; }
+    else { $('end-title').textContent = t[0] > t[1] ? tt('guinote.handFor', { name: nm[0] }) : t[0] < t[1] ? tt('guinote.handFor', { name: nm[1] }) : tt('guinote.handTie'); $('b-next').textContent = tt('guinote.siguiente'); G.over = false; }
+    setMsg(tt('guinote.endHand')); $('end').hidden = false;
   }
   function startMatch() { total = [0, 0]; dealerIdx = -1; run++; G = null; playHand(run); }
 

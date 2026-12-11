@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <link rel="stylesheet" href="../_shared/theme.css">
+  <script src="../_shared/i18n.js"></script>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" charset="utf-8"></script>
   <title>Candy Crush Clone</title>
@@ -16,13 +17,13 @@
 
     <div class="grid-container">
       <div class="score-board">
-        <div class="t-stat"><span class="l">Puntos</span><span class="v" id="score">0</span></div>
-        <button value="start" id="toggle-audio" aria-label="Sonido"><span id="audio-icon">🔇</span></button>
+        <div class="t-stat"><span class="l" data-i18n="compartido.puntos">Puntos</span><span class="v" id="score">0</span></div>
+        <button value="start" id="toggle-audio" aria-label="Sonido" data-i18n-attr="aria-label:candy.sonido"><span id="audio-icon">🔇</span></button>
       </div>
 
       <div class="grid">
         <button value="start" id="start-button">
-          <h1>Jugar</h1>
+          <h1 data-i18n="compartido.jugar">Jugar</h1>
         </button>
       </div>
     </div>

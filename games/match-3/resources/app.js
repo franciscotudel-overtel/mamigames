@@ -4,53 +4,14 @@
 // Copyright (c) 2025 Alexander Bazhanov https://github.com/bazhanius
 // ------------------------------------------------------------------------
 
-let userLang = navigator.language.indexOf('ru') !== -1 ? 'ru' : 'en';
+let userLang = 'es';   // ya no se usa: los textos salen de I18N
 
-const l10n = {
-    "match3Game": {
-        "ru": "ТРИ В РЯД!",
-        "en": "Match 3 Game"
-    },
-    "newGame": {
-        "ru": "Новая игра",
-        "en": "New game"
-    },
-    "aiBot": {
-        "ru": "ИИ-бот",
-        "en": "AI-bot"
-    },
-    "showMoves": {
-        "ru": "Ходы",
-        "en": "Moves"
-    },
-    "lang": {
-        "ru": "English 🇬🇧",
-        "en": "Русский 🇷🇺"
-    },
-    "gameOverNoMovesLeft": {
-        "ru": "Конец игры. Ходы закончились.",
-        "en": "Game over. No more moves left"
-    },
-    "gameOverTimeOut": {
-        "ru": "Конец игры. Время истекло.",
-        "en": "Game over. Time's up."
-    },
-    "boosters": {
-        "ru": "Усилители",
-        "en": "Boosters"
-    },
-    "chooseTileFirst": {
-        "ru": "Сначала выберите плитку",
-        "en": "First select the tile"
-    },
-    "gamePaused": {
-        "ru": "Игра приостановлена",
-        "en": "Game paused"
-    }
-}
+// Los textos están en idiomas/<código>.json (claves match3.*)
+const l10n = new Proxy({}, { get: (_, key) => new Proxy({}, { get: () => I18N.t('match3.' + key) }) });
 
 // The function gets called when the window is fully loaded
-window.onload = function () {
+window.onload = async function () {
+    await I18N.ready;
 
     let newGameButton = document.getElementById('new-game-button');
     let autoPlayButton = document.getElementById("auto-play-button");

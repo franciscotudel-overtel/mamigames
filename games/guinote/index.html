@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>Guiñote</title>
   <link rel="stylesheet" href="../_shared/theme.css">
+  <script src="../_shared/i18n.js"></script>
   <link rel="stylesheet" href="guinote.css">
 </head>
 <body>
@@ -21,7 +22,7 @@
         <div class="team"><b id="n0">Nosotros</b><span id="t0">0</span><small id="h0">mano 0</small></div>
         <div class="team"><b id="n1">Ellos</b><span id="t1">0</span><small id="h1">mano 0</small></div>
       </div>
-      <div id="deck" class="t-panel"><div id="trumpcard"></div><div class="dk"><small>Triunfo</small><b id="trumpname">—</b><small id="stockn"></small></div></div>
+      <div id="deck" class="t-panel"><div id="trumpcard"></div><div class="dk"><small data-i18n="guinote.triunfo">Triunfo</small><b id="trumpname">—</b><small id="stockn"></small></div></div>
       <button id="b-menu" class="t-btn">☰</button>
     </header>
     <section id="opp2" class="oppH"></section>
@@ -34,33 +35,33 @@
 
   <div id="menu" class="t-overlay">
     <h2>🂡 Guiñote</h2>
-    <div class="opt"><span>Modalidad</span>
+    <div class="opt"><span data-i18n="guinote.modalidad">Modalidad</span>
       <div class="seg" id="seg-mode">
-        <button data-v="4">👥 4 jugadores<small>en parejas</small></button><button data-v="2">🙂 2 jugadores<small>tú contra la máquina</small></button>
+        <button data-v="4"><span data-i18n="guinote.cuatro">👥 4 jugadores</span><small data-i18n="guinote.enParejas">en parejas</small></button><button data-v="2"><span data-i18n="guinote.dos">🙂 2 jugadores</span><small data-i18n="guinote.contraMaquina">tú contra la máquina</small></button>
       </div></div>
-    <div class="opt" id="opt-deck" hidden><span>Cartas</span><div class="seg" id="seg-deck"></div></div>
-    <button class="t-btn primary" id="b-play">Jugar</button>
-    <button class="t-btn" id="b-rules">📖 Reglas</button>
-    <button class="t-btn" id="b-cancel" hidden>Seguir con la partida</button>
+    <div class="opt" id="opt-deck" hidden><span data-i18n="guinote.cartas">Cartas</span><div class="seg" id="seg-deck"></div></div>
+    <button class="t-btn primary" id="b-play" data-i18n="compartido.jugar">Jugar</button>
+    <button class="t-btn" id="b-rules" data-i18n="guinote.reglasBtn">📖 Reglas</button>
+    <button class="t-btn" id="b-cancel" hidden data-i18n="guinote.seguirPartida">Seguir con la partida</button>
   </div>
 
   <div id="rules" class="t-overlay" hidden>
-    <h2>Reglas</h2>
+    <h2 data-i18n="guinote.reglas">Reglas</h2>
     <div class="rtext">
-      <p><b>Baraja:</b> 40 cartas. Fuerza: As, 3, Rey, Caballo, Sota, 7, 6, 5, 4, 2. Valen: As 11, 3 10, Rey 4, Caballo 3, Sota 2; el resto 0. Cada jugador tiene 5 cartas; la carta que queda boca arriba marca el <b>triunfo</b>.</p>
-      <p><b>Baza:</b> gana el triunfo más alto o, si no hay, la carta más alta del palo de salida. Quien gana sale y roba primero. Mientras queda mazo puedes jugar cualquier carta.</p>
-      <p><b>Arrastre</b> (mazo vacío): hay que servir del palo y superar si puedes; si no tienes del palo, fallar con triunfo. Si tu compañero va ganando, no tienes obligación de superar ni de fallar.</p>
-      <p><b>Cantes</b> (al ganar una baza, antes de salir): Rey y Caballo del mismo palo valen 20, y 40 en el triunfo. Una vez por palo.</p>
-      <p><b>Cambiar el 7</b> de triunfo por la carta de triunfo visible, también tras ganar una baza.</p>
-      <p><b>Diez de últimas:</b> 10 puntos para quien gana la última baza. Cada mano reparte 130 puntos; la partida es a <b>101</b>.</p>
+      <p data-i18n-html="guinote.r1_html"><b>Baraja:</b> 40 cartas. Fuerza: As, 3, Rey, Caballo, Sota, 7, 6, 5, 4, 2. Valen: As 11, 3 10, Rey 4, Caballo 3, Sota 2; el resto 0. Cada jugador tiene 5 cartas; la carta que queda boca arriba marca el <b>triunfo</b>.</p>
+      <p data-i18n-html="guinote.r2_html"><b>Baza:</b> gana el triunfo más alto o, si no hay, la carta más alta del palo de salida. Quien gana sale y roba primero. Mientras queda mazo puedes jugar cualquier carta.</p>
+      <p data-i18n-html="guinote.r3_html"><b>Arrastre</b> (mazo vacío): hay que servir del palo y superar si puedes; si no tienes del palo, fallar con triunfo. Si tu compañero va ganando, no tienes obligación de superar ni de fallar.</p>
+      <p data-i18n-html="guinote.r4_html"><b>Cantes</b> (al ganar una baza, antes de salir): Rey y Caballo del mismo palo valen 20, y 40 en el triunfo. Una vez por palo.</p>
+      <p data-i18n-html="guinote.r5_html"><b>Cambiar el 7</b> de triunfo por la carta de triunfo visible, también tras ganar una baza.</p>
+      <p data-i18n-html="guinote.r6_html"><b>Diez de últimas:</b> 10 puntos para quien gana la última baza. Cada mano reparte 130 puntos; la partida es a <b>101</b>.</p>
     </div>
-    <button class="t-btn primary" id="b-rules-ok">Entendido</button>
+    <button class="t-btn primary" id="b-rules-ok" data-i18n="guinote.entendido">Entendido</button>
   </div>
 
   <div id="end" class="t-overlay" hidden>
     <h2 id="end-title"></h2>
     <div id="end-body"></div>
-    <button class="t-btn primary" id="b-next">Siguiente mano</button>
+    <button class="t-btn primary" id="b-next" data-i18n="guinote.siguiente">Siguiente mano</button>
   </div>
   <script src="guinote.js"></script>
 </body>

@@ -1,5 +1,5 @@
 self.PRECACHE = {
- "version": "5477fa8196",
+ "version": "0148f98ceb",
  "files": [
   "./",
   "app.css",
@@ -9,6 +9,7 @@ self.PRECACHE = {
   "games/10block/assets/game.js",
   "games/10block/assets/skin.css",
   "games/10block/index.html",
+  "games/_shared/i18n.js",
   "games/_shared/theme.css",
   "games/buscarparejas/index.html",
   "games/candy-crash/app.js",
@@ -22,6 +23,7 @@ self.PRECACHE = {
   "games/candy-crash/index.html",
   "games/candy-crash/styles.css",
   "games/guinote/cartas.json",
+  "games/guinote/cartas/Baraja_espa%C3%B1ola_completa.png",
   "games/guinote/guinote.css",
   "games/guinote/guinote.js",
   "games/guinote/index.html",
@@ -68,6 +70,9 @@ self.PRECACHE = {
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/icon-maskable-512.png",
+  "idiomas/en.json",
+  "idiomas/es.json",
+  "idiomas/idiomas.json",
   "index.html",
   "manifest.webmanifest"
  ]

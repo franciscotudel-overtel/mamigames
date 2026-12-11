@@ -8,7 +8,7 @@ Busca cada carpeta  games/<nombre>/game.json  y genera:
   - precache.js  -> lista de archivos que se guardan en el dispositivo
 Ejecútalo cada vez que añadas, quites o cambies un juego.
 """
-import fnmatch, hashlib, json, os, sys
+import fnmatch, hashlib, json, os, re, sys
 from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -23,8 +23,53 @@ def rel(p):
     return os.path.relpath(p, ROOT).replace(os.sep, "/")
 
 
+def comprobar_idiomas():
+    """Añade los idiomas al precache y avisa de traducciones incompletas."""
+    ddir = os.path.join(ROOT, "idiomas")
+    if not os.path.isdir(ddir):
+        return []
+    extra = ["idiomas/idiomas.json"]
+    try:
+        langs = json.load(open(os.path.join(ddir, "idiomas.json"), encoding="utf-8"))
+    except Exception as e:
+        print("  ! idiomas/idiomas.json:", e); return extra
+    data = {}
+    for l in langs:
+        c = l["code"]; fp = os.path.join(ddir, c + ".json")
+        try:
+            data[c] = json.load(open(fp, encoding="utf-8")); extra.append(f"idiomas/{c}.json")
+        except Exception as e:
+            print(f"  ! idiomas/{c}.json no se puede leer: {e}")
+    ref = data.get("es", {}); ph = lambda t: sorted(x.lower() for x in re.findall(r"\{\w+\}", t))
+    for c, d in data.items():
+        if c == "es":
+            continue
+        falta = sorted(set(ref) - set(d)); sobra = sorted(set(d) - set(ref))
+        mal = [k for k in ref if k in d and ph(ref[k]) != ph(d[k])]
+        if falta: print(f"  ! {c}: faltan {len(falta)} claves (se usará español): " + ", ".join(falta[:6]) + (" ..." if len(falta) > 6 else ""))
+        if sobra: print(f"  ! {c}: {len(sobra)} claves que no existen en es.json: " + ", ".join(sobra[:6]))
+        if mal: print(f"  ! {c}: marcadores {{...}} distintos al español en: " + ", ".join(mal[:6]))
+    # claves usadas en el código pero no definidas
+    usadas = set()
+    for dp, dn, fns in os.walk(ROOT):
+        dn[:] = [d for d in dn if d not in (".git", "originales", "idiomas", "node_modules")]
+        for fn in fns:
+            if fn.endswith((".js", ".html")) and fn not in ("sw.js", "precache.js", "i18n.js"):
+                txt = open(os.path.join(dp, fn), encoding="utf-8", errors="ignore").read()
+                usadas |= set(re.findall(r"data-i18n(?:-html)?=\"([\w.\-]+)\"", txt))
+                usadas |= set(re.findall(r"\b(?:t|tt)\(\s*['\"]([\w.\-]+)['\"]", txt))
+                for a in re.findall(r"data-i18n-attr=\"([^\"]+)\"", txt):
+                    usadas |= {p.split(":")[1] for p in a.split(";") if ":" in p}
+    usadas = {k for k in usadas if not k.endswith(".")}   # prefijos construidos en el código
+    base = lambda k: re.sub(r"_(one|other|zero|two|few|many)$", "", k)
+    definidas = {base(k) for k in ref} | set(ref)
+    sin = sorted(k for k in usadas if k not in definidas)
+    if sin: print(f"  ! {len(sin)} claves usadas en el código y no definidas en es.json: " + ", ".join(sin[:8]))
+    return extra
+
+
 def main():
-    games, files = [], list(SHELL)
+    games, files = [], list(SHELL) + comprobar_idiomas()
     if not os.path.isdir(GAMES_DIR):
         sys.exit("No existe la carpeta games/")
     for name in sorted(os.listdir(GAMES_DIR)):

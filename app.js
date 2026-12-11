@@ -7,6 +7,9 @@
   let games = [];
   let current = null;
   let wakeLock = null;
+  const t = (k, p) => window.I18N ? I18N.t(k, p) : k;
+  // título y descripción de cada juego: del idioma elegido, o de game.json si falta
+  const gt = (g, f) => (window.I18N && I18N.has('game.' + g.id + '.' + f)) ? t('game.' + g.id + '.' + f) : (f === 'desc' ? g.description : g.title);
 
   const isStandalone = () =>
     window.matchMedia('(display-mode: fullscreen)').matches ||
@@ -57,15 +60,16 @@
       const art = g.icon ? `<img src="${esc(g.icon)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'${esc(g.emoji || '🎮')}'}))">`
                          : `<span class="emoji">${esc(g.emoji || '🎮')}</span>`;
       b.innerHTML = `<div class="art">${art}</div>
-        <div class="info"><div class="name">${esc(g.title)}</div>
-        <div class="desc">${esc(g.description || '')}</div>
-        <span class="play">Jugar</span></div>`;
+        <div class="info"><div class="name">${esc(gt(g, 'title'))}</div>
+        <div class="desc">${esc(gt(g, 'desc') || '')}</div>
+        <span class="play">${esc(t('app.play'))}</span></div>`;
       b.addEventListener('click', () => openGame(g.id, true));
       grid.appendChild(b);
     });
   }
 
   async function loadGames() {
+    try { await I18N.ready; } catch (e) {}
     try {
       const r = await fetch('games.json', { cache: 'no-cache' });
       games = await r.json();
@@ -92,13 +96,13 @@
     const g = games.find(x => x.id === id);
     if (!g) return;
     if (g.external && !navigator.onLine) {
-      alert('«' + g.title + '» necesita conexión a internet.');
+      alert(t('app.offline', { title: gt(g, 'title') }));
       return;
     }
     current = g;
     if (push) history.pushState({ game: id }, '', '#' + encodeURIComponent(id));
-    $('menu-title').textContent = g.title;
-    $('bar-title').textContent = g.title;
+    $('menu-title').textContent = gt(g, 'title');
+    $('bar-title').textContent = gt(g, 'title');
     loading.hidden = false;
     player.hidden = false;
     frame.onload = () => {
@@ -143,7 +147,9 @@
     if (location.hash === '#creditos') history.replaceState(null, '', location.pathname);
   }
   $('btn-credits').onclick = () => openCredits(true);
-  $('link-credits').onclick = e => { e.preventDefault(); openCredits(true); };
+  document.addEventListener('click', e => {
+    if (e.target.closest && e.target.closest('#link-credits')) { e.preventDefault(); openCredits(true); }
+  });
   $('cr-back').onclick = () => { if (history.state && history.state.credits) history.back(); else closeCredits(); };
 
   /* ---------- Menú del juego ---------- */
@@ -189,6 +195,21 @@
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('sw.js').then(reg => reg.update()).catch(() => {});
+    });
+  }
+
+  /* ---------- Idioma ---------- */
+  if (window.I18N) {
+    I18N.ready.then(() => {
+      const sel = $('sel-lang');
+      if (I18N.langs.length < 2) return;
+      I18N.langs.forEach(l => { const o = document.createElement('option'); o.value = l.code; o.textContent = l.name; sel.appendChild(o); });
+      sel.value = I18N.lang; sel.hidden = false;
+      sel.onchange = () => I18N.setLang(sel.value);
+    });
+    I18N.onChange(() => {
+      render();
+      if (current) { $('menu-title').textContent = gt(current, 'title'); $('bar-title').textContent = gt(current, 'title'); }
     });
   }
 

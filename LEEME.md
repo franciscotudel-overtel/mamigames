@@ -80,3 +80,8 @@ La pantalla **♥ Créditos** (botón en la cabecera de la pantalla principal) l
 ## Puzzle deslizante: tus propias fotos
 
 Copia las fotos en `games/puzzle/fotos/` (jpg, png o webp; mejor cuadradas o casi, de unos 1000×1000 px y menos de 300 KB para que la app pese poco) y ejecuta `actualizar.bat`. El modo «Aleatoria de internet» usa picsum.photos y necesita conexión; sin ella se usa una de tus fotos.
+
+
+## Idiomas
+
+Todos los textos están en la carpeta `idiomas/` (un archivo por idioma: español e inglés). Para traducir o añadir un idioma, mira `idiomas/LEEME.md`. Al crear un juego nuevo, pon sus textos allí y añade sus claves `game.<id>.title` y `game.<id>.desc`.

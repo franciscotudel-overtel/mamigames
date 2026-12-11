@@ -236,3 +236,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cr-card a { color: #fbcfe8; }
 .cr-card .cr-mod { opacity: .7; font-size: 14px; }
 .cr-card code { background: rgba(255,255,255,.14); padding: 1px 6px; border-radius: 6px; }
+
+select.chip { appearance: none; -webkit-appearance: none; color: inherit; font-family: inherit; cursor: pointer; padding-right: 18px; }
+select.chip option { color: #1f1235; }
