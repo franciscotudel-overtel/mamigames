@@ -51,6 +51,11 @@ def main():
                           if fn.lower().endswith((".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif")))
             with open(os.path.join(gdir, "fotos.json"), "w", encoding="utf-8") as f:
                 json.dump({"fotos": imgs}, f, ensure_ascii=False, indent=1)
+        cdir = os.path.join(gdir, "cartas")         # barajas (tileset) opcionales: cartas/*.png|jpg|webp
+        if os.path.isdir(cdir) and not external:
+            bar = sorted("cartas/" + fn for fn in os.listdir(cdir) if fn.lower().endswith((".png", ".jpg", ".jpeg", ".webp", ".avif")))
+            with open(os.path.join(gdir, "cartas.json"), "w", encoding="utf-8") as f:
+                json.dump({"barajas": bar}, f, ensure_ascii=False, indent=1)
         excl = DEFAULT_EXCLUDE + cfg.get("exclude", [])
         for dp, _, fns in ([] if external else os.walk(gdir)):
             for fn in fns:

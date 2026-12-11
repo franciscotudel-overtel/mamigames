@@ -68,5 +68,15 @@
     "icon": null,
     "path": "games/puzzle/index.html",
     "external": false
+  },
+  {
+    "id": "guinote",
+    "title": "Guiñote",
+    "description": "Baraja española: solo o en parejas contra la máquina",
+    "emoji": "🂡",
+    "color": "#b45309",
+    "icon": null,
+    "path": "games/guinote/index.html",
+    "external": false
   }
 ]

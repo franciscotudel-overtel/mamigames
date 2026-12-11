@@ -1,5 +1,5 @@
 self.PRECACHE = {
- "version": "47c428c0e3",
+ "version": "5477fa8196",
  "files": [
   "./",
   "app.css",
@@ -21,6 +21,10 @@ self.PRECACHE = {
   "games/candy-crash/assets/songs/Candy%20Crush%20Loop5.mp3",
   "games/candy-crash/index.html",
   "games/candy-crash/styles.css",
+  "games/guinote/cartas.json",
+  "games/guinote/guinote.css",
+  "games/guinote/guinote.js",
+  "games/guinote/index.html",
   "games/match-3/index.html",
   "games/match-3/resources/app.js",
   "games/match-3/resources/favicons/android-chrome-192x192.png",
