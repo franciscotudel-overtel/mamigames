@@ -1,0 +1,42 @@
+[
+  {
+    "id": "candy-crash",
+    "title": "Candy Crash",
+    "description": "Une caramelos del mismo color",
+    "emoji": "🍬",
+    "color": "#ec4899",
+    "icon": "games/candy-crash/assets/images/red-candy.png",
+    "path": "games/candy-crash/index.html",
+    "external": false
+  },
+  {
+    "id": "match-3",
+    "title": "Tres en raya de fichas",
+    "description": "Combina 3 o más fichas antes de que acabe el tiempo",
+    "emoji": "🧩",
+    "color": "#2563eb",
+    "icon": "games/match-3/resources/favicons/android-chrome-192x192.png",
+    "path": "games/match-3/index.html",
+    "external": false
+  },
+  {
+    "id": "pez-tras-pez",
+    "title": "Pez tras pez",
+    "description": "Junta 3 fichas iguales antes de llenar los huecos",
+    "emoji": "🐟",
+    "color": "#0891b2",
+    "icon": null,
+    "path": "games/pez-tras-pez/index.html",
+    "external": false
+  },
+  {
+    "id": "10block",
+    "title": "10Block",
+    "description": "Juego de bloques (necesita internet)",
+    "emoji": "🧱",
+    "color": "#0f172a",
+    "icon": null,
+    "path": "https://10block.pages.dev/",
+    "external": true
+  }
+]

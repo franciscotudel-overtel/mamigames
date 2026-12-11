@@ -1,0 +1,14 @@
+/* Ajuste para pantalla completa en tablet/móvil: el tablero es cuadrado y se adapta al alto disponible */
+html, body { overflow: hidden !important; height: 100%; }
+.app { height: 100%; justify-content: center; padding: 6px; gap: 6px; }
+.app-container, .app-container > .game-field {
+    width: min(calc(100vw - 12px), calc(100vh - 250px)) !important;
+    min-width: 120px;
+}
+@supports (height: 100dvh) {
+    .app-container, .app-container > .game-field {
+        width: min(calc(100vw - 12px), calc(100dvh - 250px)) !important;
+    }
+}
+.app-container { gap: 8px; }
+.footer { margin-top: 8px; }

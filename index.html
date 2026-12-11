@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Juegos de Mami</title>
+  <meta name="theme-color" content="#2e1065">
+  <meta name="description" content="Mis juegos favoritos en un solo lugar">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Juegos">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+  <!-- Pantalla principal -->
+  <main id="home">
+    <header class="top">
+      <div class="brand">
+        <img src="icons/icon-192.png" alt="" width="56" height="56">
+        <div>
+          <h1>Juegos de Mami</h1>
+          <p>Elige a qué quieres jugar</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-install" class="chip" hidden>⬇️ Instalar</button>
+        <button id="btn-fs-home" class="chip" hidden>⛶ Pantalla completa</button>
+      </div>
+    </header>
+
+    <section id="grid" class="grid" aria-label="Juegos"></section>
+
+    <p id="ios-hint" class="hint" hidden>
+      Para instalarla en el iPad/iPhone: pulsa <b>Compartir</b> <span aria-hidden="true">⬆️</span> y luego <b>«Añadir a pantalla de inicio»</b>.
+    </p>
+    <p id="empty" class="hint" hidden>No hay juegos todavía. Mira el archivo LEEME.md para añadir alguno.</p>
+  </main>
+
+  <!-- Juego en pantalla completa -->
+  <div id="player" hidden>
+    <div id="loading"><div class="spinner"></div></div>
+    <iframe id="frame" title="Juego" allow="autoplay; fullscreen; gamepad"></iframe>
+    <button id="fab" aria-label="Menú del juego">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg>
+    </button>
+  </div>
+
+  <!-- Menú dentro del juego -->
+  <div id="menu" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Menú">
+      <h2 id="menu-title">Juego</h2>
+      <button id="m-resume" class="big primary">▶️ Seguir jugando</button>
+      <button id="m-fs" class="big" hidden>⛶ Pantalla completa</button>
+      <button id="m-restart" class="big">🔄 Empezar de nuevo</button>
+      <button id="m-home" class="big">🏠 Volver al inicio</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
