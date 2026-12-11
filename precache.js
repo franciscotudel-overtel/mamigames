@@ -1,5 +1,5 @@
 self.PRECACHE = {
- "version": "560f679609",
+ "version": "dbadd6a5e9",
  "files": [
   "./",
   "app.css",
@@ -36,6 +36,14 @@ self.PRECACHE = {
   "games/pez-tras-pez/assets/index.css",
   "games/pez-tras-pez/index.html",
   "games/pez-tras-pez/logo.png",
+  "games/puzzle/fotos.json",
+  "games/puzzle/fotos/atardecer.jpg",
+  "games/puzzle/fotos/ciudad.jpg",
+  "games/puzzle/fotos/mar.jpg",
+  "games/puzzle/fotos/noche.jpg",
+  "games/puzzle/index.html",
+  "games/puzzle/puzzle.css",
+  "games/puzzle/puzzle.js",
   "games/tetris/index.html",
   "games/tetris/tetris.css",
   "games/tetris/tetris.js",

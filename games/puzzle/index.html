@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Puzzle deslizante</title>
+  <link rel="stylesheet" href="../_shared/theme.css">
+  <link rel="stylesheet" href="puzzle.css">
+</head>
+<body>
+  <main id="game">
+    <section id="hud" class="t-panel">
+      <div class="stats">
+        <div class="t-stat"><span class="l">Movimientos</span><span class="v" id="moves">0</span></div>
+        <div class="t-stat"><span class="l">Tiempo</span><span class="v" id="time">0:00</span></div>
+        <div class="t-stat"><span class="l">Pistas</span><span class="v" id="hints">0</span></div>
+      </div>
+      <div class="btns">
+        <button id="b-hint" class="t-btn">💡 Pista</button>
+        <button id="b-peek" class="t-btn">👁 Ver foto</button>
+        <button id="b-new" class="t-btn">⚙ Nuevo</button>
+      </div>
+    </section>
+    <section id="wrap"><div id="board"><div id="peek"></div><div id="loading" hidden>Cargando foto…</div></div></section>
+  </main>
+
+  <div id="menu" class="t-overlay">
+    <h2>🖼️ Puzzle deslizante</h2>
+    <div class="opt"><span>Tamaño</span>
+      <div class="seg" id="seg-size">
+        <button data-v="3">3×3<small>fácil</small></button><button data-v="4">4×4<small>medio</small></button><button data-v="5">5×5<small>difícil</small></button>
+      </div></div>
+    <div class="opt"><span>Foto</span>
+      <div class="seg" id="seg-src">
+        <button data-v="local">📁 Mis fotos</button><button data-v="web">🌐 Aleatoria de internet</button>
+      </div></div>
+    <p id="menu-msg"></p>
+    <button class="t-btn primary" id="b-play">Jugar</button>
+    <button class="t-btn" id="b-cancel" hidden>Seguir con la partida</button>
+  </div>
+
+  <div id="win" class="t-overlay" hidden>
+    <h2>🎉 ¡Foto completada!</h2>
+    <p id="win-text"></p>
+    <button class="t-btn primary" id="b-again">Otra foto</button>
+    <button class="t-btn" id="b-opts">Cambiar opciones</button>
+  </div>
+  <script src="puzzle.js"></script>
+</body>
+</html>

@@ -76,3 +76,7 @@ Ejemplo: `originales/yulegeyu-master` → `games/pez-tras-pez` (traducido al esp
 ## Créditos y licencias
 
 La pantalla **♥ Créditos** (botón en la cabecera de la pantalla principal) lista los autores originales, sus repositorios y sus licencias. Si añades un juego de otra persona, añade también su tarjeta en el bloque `<section id="credits">` de `index.html` (autor, enlace al repositorio y licencia), y vuelve a ejecutar `actualizar.bat`.
+
+## Puzzle deslizante: tus propias fotos
+
+Copia las fotos en `games/puzzle/fotos/` (jpg, png o webp; mejor cuadradas o casi, de unos 1000×1000 px y menos de 300 KB para que la app pese poco) y ejecuta `actualizar.bat`. El modo «Aleatoria de internet» usa picsum.photos y necesita conexión; sin ella se usa una de tus fotos.

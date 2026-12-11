@@ -45,6 +45,12 @@ def main():
         if not external and not os.path.isfile(os.path.join(gdir, entry)):
             print(f"  ! games/{name}: no existe {entry}, se ignora")
             continue
+        fdir = os.path.join(gdir, "fotos")          # si el juego tiene carpeta fotos/, genera fotos.json
+        if os.path.isdir(fdir) and not external:
+            imgs = sorted("fotos/" + fn for fn in os.listdir(fdir)
+                          if fn.lower().endswith((".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif")))
+            with open(os.path.join(gdir, "fotos.json"), "w", encoding="utf-8") as f:
+                json.dump({"fotos": imgs}, f, ensure_ascii=False, indent=1)
         excl = DEFAULT_EXCLUDE + cfg.get("exclude", [])
         for dp, _, fns in ([] if external else os.walk(gdir)):
             for fn in fns:
