@@ -75,6 +75,7 @@
     render();
     const id = decodeURIComponent(location.hash.slice(1));
     if (id && games.some(g => g.id === id)) openGame(id, false);
+    if (location.hash === '#creditos') openCredits(false);
   }
 
   /* ---------- Abrir / cerrar juego ---------- */
@@ -124,10 +125,26 @@
   }
 
   window.addEventListener('popstate', () => {
+    if (location.hash === '#creditos') { openCredits(false); return; }
+    credits.hidden = true;
     const id = decodeURIComponent(location.hash.slice(1));
     if (id && games.some(g => g.id === id)) { if (!current) openGame(id, false); }
     else closeGameUI();
   });
+
+  /* ---------- Créditos ---------- */
+  const credits = $('credits');
+  function openCredits(push) {
+    credits.hidden = false; credits.scrollTop = 0;
+    if (push) history.pushState({ credits: true }, '', '#creditos');
+  }
+  function closeCredits() {
+    credits.hidden = true;
+    if (location.hash === '#creditos') history.replaceState(null, '', location.pathname);
+  }
+  $('btn-credits').onclick = () => openCredits(true);
+  $('link-credits').onclick = e => { e.preventDefault(); openCredits(true); };
+  $('cr-back').onclick = () => { if (history.state && history.state.credits) history.back(); else closeCredits(); };
 
   /* ---------- Menú del juego ---------- */
   $('m-resume').onclick = () => { menu.hidden = true; try { frame.contentWindow.focus(); } catch (e) {} };

@@ -72,3 +72,7 @@ Ejemplo: `originales/yulegeyu-master` → `games/pez-tras-pez` (traducido al esp
 3. En GitHub: Settings → Pages → Source «Deploy from a branch» → Branch `main`, carpeta `/ (root)` → Save.
 4. Tras 1-2 minutos la app estará en `https://TU_USUARIO.github.io/TU_REPO/`. Ábrela en la tablet e instálala.
 5. Para actualizar: cambia lo que quieras, ejecuta `actualizar.bat`, y `git add -A`, `git commit -m "..."`, `git push`.
+
+## Créditos y licencias
+
+La pantalla **♥ Créditos** (botón en la cabecera de la pantalla principal) lista los autores originales, sus repositorios y sus licencias. Si añades un juego de otra persona, añade también su tarjeta en el bloque `<section id="credits">` de `index.html` (autor, enlace al repositorio y licencia), y vuelve a ejecutar `actualizar.bat`.

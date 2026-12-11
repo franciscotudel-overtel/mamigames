@@ -28,6 +28,7 @@
         </div>
       </div>
       <div class="top-actions">
+        <button id="btn-credits" class="chip">♥ Créditos</button>
         <button id="btn-install" class="chip" hidden>⬇️ Instalar</button>
         <button id="btn-fs-home" class="chip" hidden>⛶ Pantalla completa</button>
       </div>
@@ -38,8 +39,66 @@
     <p id="ios-hint" class="hint" hidden>
       Para instalarla en el iPad/iPhone: pulsa <b>Compartir</b> <span aria-hidden="true">⬆️</span> y luego <b>«Añadir a pantalla de inicio»</b>.
     </p>
+    <p class="hint">Los juegos son obra de sus autores originales. <a href="#creditos" id="link-credits">Ver créditos y licencias</a></p>
     <p id="empty" class="hint" hidden>No hay juegos todavía. Mira el archivo LEEME.md para añadir alguno.</p>
   </main>
+
+  <!-- Créditos y agradecimientos -->
+  <section id="credits" hidden aria-label="Créditos y agradecimientos">
+    <div class="cr-inner">
+      <header class="cr-top">
+        <button id="cr-back" class="chip">← Volver</button>
+        <h2>Créditos y agradecimientos</h2>
+      </header>
+      <p class="cr-intro">Estos juegos existen gracias al trabajo de sus autores originales, que lo compartieron en abierto. Aquí están sus nombres, sus repositorios y lo que sabemos de sus licencias. ¡Gracias a todos! 💜</p>
+
+      <article class="cr-card">
+        <h3>🍬 Candy Crash</h3>
+        <p><b>Autor:</b> WalterNJ (<a href="https://github.com/walternj" target="_blank" rel="noopener">@walternj</a>), «Candy Crush Clone».</p>
+        <p><b>Repositorio:</b> <a href="https://github.com/walternj/Candy-Crush-Clone-in-JS-HTML-and-CSS" target="_blank" rel="noopener">github.com/walternj/Candy-Crush-Clone-in-JS-HTML-and-CSS</a></p>
+        <p><b>Licencia:</b> no hemos encontrado un archivo de licencia en el repositorio, así que los derechos siguen siendo del autor. Candy Crush es una marca de King; este es un clon no oficial.</p>
+        <p class="cr-mod">Cambios aquí: control táctil, adaptación a pantalla, sonido sin conexión y nuevo aspecto.</p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🧩 Tres en raya de fichas (Match-3)</h3>
+        <p><b>Autor:</b> Alexander Bazhanov (<a href="https://github.com/bazhanius" target="_blank" rel="noopener">@bazhanius</a>), basado en el trabajo de <b>Rembound</b> (<a href="https://github.com/rembound" target="_blank" rel="noopener">@rembound</a>).</p>
+        <p><b>Repositorios:</b> <a href="https://github.com/bazhanius/match-3-game" target="_blank" rel="noopener">bazhanius/match-3-game</a> · <a href="https://github.com/rembound/Match-3-Game-HTML5" target="_blank" rel="noopener">rembound/Match-3-Game-HTML5</a> · <a href="http://rembound.com/articles/how-to-make-a-match3-game-with-html5-canvas" target="_blank" rel="noopener">artículo original</a></p>
+        <p><b>Licencia:</b> MIT, © 2015 Rembound.com y © 2025 Alexander Bazhanov. <a href="games/match-3/LICENSE" target="_blank" rel="noopener">Ver el texto de la licencia</a></p>
+        <p class="cr-mod">Cambios aquí: rutas, ajuste a pantalla completa y nuevo aspecto.</p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🐟 Pez tras pez</h3>
+        <p><b>Autor:</b> 程序员鱼皮 (yupi, <a href="https://github.com/liyupi" target="_blank" rel="noopener">@liyupi</a>), juego original «鱼了个鱼» (YuLeGeYu). <a href="http://dogyupi.com/" target="_blank" rel="noopener">Su web</a></p>
+        <p><b>Repositorio:</b> <a href="https://github.com/liyupi/yulegeyu" target="_blank" rel="noopener">github.com/liyupi/yulegeyu</a></p>
+        <p><b>Licencia:</b> no hemos encontrado un archivo de licencia en el repositorio, así que los derechos siguen siendo del autor.</p>
+        <p class="cr-mod">Cambios aquí: traducción al español, sin rastreadores ni anuncios, escalado a pantalla y nuevo aspecto.</p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🧱 10Block</h3>
+        <p><b>Autor:</b> no hemos podido identificarlo. Procede de <a href="https://10block.pages.dev/" target="_blank" rel="noopener">10block.pages.dev</a>.</p>
+        <p><b>Licencia:</b> desconocida; la página no indica ninguna.</p>
+        <p class="cr-mod">Cambios aquí: traducción al español, funcionamiento sin conexión y nuevo aspecto. Si conoces al autor, dínoslo para acreditarlo.</p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🟪 Tetris</h3>
+        <p>Versión propia creada para esta aplicación con la ayuda de <b>Claude</b> (Anthropic). Tetris® es una marca de The Tetris Company; esta es una versión no oficial del clásico juego de piezas.</p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🃏 Buscar parejas</h3>
+        <p>Juego sencillo aportado por el propietario del proyecto (<code>buscarparejas.html</code>) y adaptado a la aplicación.</p>
+      </article>
+
+      <article class="cr-card">
+        <h3>📱 Esta aplicación</h3>
+        <p>Recopilación, adaptación y publicación: Francisco Tudel, con la ayuda de Claude. El código de cada juego pertenece a sus autores y se usa según lo indicado arriba.</p>
+      </article>
+    </div>
+  </section>
 
   <!-- Juego en pantalla completa -->
   <div id="player" hidden>
