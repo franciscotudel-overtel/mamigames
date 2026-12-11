@@ -1,8 +1,7 @@
 {
   "title": "10Block",
-  "description": "Juego de bloques (necesita internet)",
+  "description": "Coloca las piezas y completa filas y columnas",
   "emoji": "🧱",
-  "color": "#0f172a",
-  "order": 4,
-  "url": "https://10block.pages.dev/"
+  "color": "#0ea5e9",
+  "order": 4
 }

@@ -18,6 +18,10 @@ Una PWA necesita servirse por web (no vale abrir el archivo con doble clic):
 
 Dentro de un juego, el botón redondo con la casita (arrastrable) abre el menú: seguir, empezar de nuevo, pantalla completa o volver al inicio.
 
+## Publicar en GitHub Pages
+Los pasos están al final de este archivo. Resumen: subir esta carpeta a un repositorio público y activar *Settings → Pages → Deploy from a branch → main / (root)*.
+El archivo `.nojekyll` es imprescindible (sin él GitHub ignora la carpeta `games/_shared`).
+
 ## Añadir un juego nuevo
 1. Crea una carpeta en `games/`, por ejemplo `games/mi-juego/`, y copia dentro el juego (debe tener un `index.html`).
    - Usa **rutas relativas** (`img/a.png`, no `/img/a.png`) y no dependas de internet (fuentes, librerías…).
@@ -39,11 +43,15 @@ Dentro de un juego, el botón redondo con la casita (arrastrable) abre el menú:
    Esto actualiza `games.json` y la lista de archivos para uso sin conexión.
 4. Vuelve a subir la carpeta. Los dispositivos se actualizan solos la próxima vez que se abra la app con internet.
 
-### Juegos de una web externa
-Si un juego está en internet y no tienes sus archivos, crea `games/<nombre>/game.json` con `"url": "https://..."` (sin más archivos).
-Se abre dentro de la app, pero **necesita conexión** y la web debe permitir mostrarse dentro de otra página.
-Para que funcione sin internet, guarda la web completa (o su carpeta compilada) en `games/<nombre>/` y quita `url`.
-Ejemplo: `games/10block/game.json`.
+### Aspecto común y pantalla completa
+Todos los juegos comparten `games/_shared/theme.css` (fondo, tipografía, paneles y botones). Al crear un juego nuevo:
+- Enlaza el tema en su `index.html`: `<link rel="stylesheet" href="../_shared/theme.css">`.
+- Haz que ocupe toda la ventana sin barras de desplazamiento (`html, body { overflow: hidden; height: 100% }`) y que se adapte a vertical y horizontal (`@media (min-aspect-ratio: 13/10)` para horizontal).
+- Mira `games/tetris/` como ejemplo de juego propio adaptado a pantallas táctiles.
+
+### Juegos de una web que solo tienes en internet
+Si no tienes sus archivos, guarda la página completa («Guardar como…» en el navegador) y copia la carpeta a `games/<nombre>/` (ejemplo: `originales/10block` → `games/10block`, donde se ha limpiado, traducido y adaptado al tema).
+También se puede enlazar una web con `"url": "https://..."` en `game.json`, pero entonces **necesita internet** y no se guarda para uso sin conexión.
 
 ### Juegos hechos con Vue/React/Vite
 Hay que compilarlos primero (`npm run build`) con la opción `base: "./"` y copiar el contenido de `dist/` a `games/<nombre>/`.
@@ -54,4 +62,13 @@ Ejemplo: `originales/yulegeyu-master` → `games/pez-tras-pez` (traducido al esp
     manifest.webmanifest, sw.js   instalación y modo sin conexión
     build.py, actualizar.bat      regenera games.json y precache.js
     games/<juego>/                cada juego + su game.json
+    games/_shared/theme.css       tema visual común
     icons/                        iconos de la app
+
+## Pasos para publicar y actualizar en GitHub
+1. Crea un repositorio **público y vacío** en github.com (sin README, sin licencia, sin .gitignore).
+2. En esta carpeta: `git add -A`, `git commit -m "Juegos de Mami"`, `git branch -M main`,
+   `git remote add origin https://github.com/TU_USUARIO/TU_REPO.git`, `git push -u origin main`.
+3. En GitHub: Settings → Pages → Source «Deploy from a branch» → Branch `main`, carpeta `/ (root)` → Save.
+4. Tras 1-2 minutos la app estará en `https://TU_USUARIO.github.io/TU_REPO/`. Ábrela en la tablet e instálala.
+5. Para actualizar: cambia lo que quieras, ejecuta `actualizar.bat`, y `git add -A`, `git commit -m "..."`, `git push`.

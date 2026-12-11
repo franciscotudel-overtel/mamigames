@@ -132,40 +132,46 @@ button { font: inherit; color: inherit; cursor: pointer; }
   position: fixed;
   inset: 0;
   z-index: 10;
-  background: #000;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg1);
 }
+#bar {
+  flex: none;
+  height: calc(44px + var(--sat));
+  padding: var(--sat) calc(8px + var(--sar)) 0 calc(8px + var(--sal));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(20, 4, 44, .55);
+  box-shadow: 0 1px 0 rgba(255,255,255,.12);
+}
+#bar button {
+  width: 38px; height: 38px; padding: 0;
+  border: 0; border-radius: 50%;
+  background: rgba(255,255,255,.14);
+  color: #fff;
+  display: grid; place-items: center;
+  font-size: 22px; line-height: 1; font-weight: 700;
+}
+#bar button:active { background: rgba(255,255,255,.3); }
+#bar-title { flex: 1; text-align: center; font-weight: 700; font-size: 17px; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#stage { position: relative; flex: 1; min-height: 0; padding-left: var(--sal); padding-right: var(--sar); padding-bottom: var(--sab); }
 #frame {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0 var(--sar) var(--sab) var(--sal);
+  width: calc(100% - var(--sal) - var(--sar));
+  height: calc(100% - var(--sab));
   border: 0;
-  background: #fff;
+  background: var(--bg1);
 }
-#loading { position: absolute; inset: 0; display: grid; place-items: center; background: var(--bg1); }
+#loading { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: var(--bg1); }
 .spinner {
   width: 54px; height: 54px; border-radius: 50%;
   border: 6px solid rgba(255,255,255,.25); border-top-color: #fff;
   animation: spin .8s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
-
-#fab {
-  position: absolute;
-  left: calc(8px + var(--sal));
-  top: calc(8px + var(--sat));
-  width: 46px; height: 46px;
-  border-radius: 50%;
-  border: 2px solid rgba(255,255,255,.7);
-  background: rgba(20, 10, 40, .55);
-  color: #fff;
-  display: grid; place-items: center;
-  opacity: .45;
-  touch-action: none;
-  z-index: 3;
-  transition: opacity .2s;
-}
-#fab:active, #fab.dragging { opacity: .95; }
 
 /* ---------- Menú ---------- */
 #menu {

@@ -30,6 +30,10 @@ def main():
     for name in sorted(os.listdir(GAMES_DIR)):
         gdir = os.path.join(GAMES_DIR, name)
         cfg_path = os.path.join(gdir, "game.json")
+        if name.startswith("_"):      # carpetas compartidas (p. ej. _shared): se guardan sin ser juegos
+            for dp, _, fns in os.walk(gdir):
+                files += [rel(os.path.join(dp, fn)) for fn in fns]
+            continue
         if not os.path.isdir(gdir) or not os.path.isfile(cfg_path):
             if os.path.isdir(gdir):
                 print(f"  (se ignora games/{name}: falta game.json)")

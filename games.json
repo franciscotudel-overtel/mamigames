@@ -32,11 +32,31 @@
   {
     "id": "10block",
     "title": "10Block",
-    "description": "Juego de bloques (necesita internet)",
+    "description": "Coloca las piezas y completa filas y columnas",
     "emoji": "🧱",
-    "color": "#0f172a",
+    "color": "#0ea5e9",
     "icon": null,
-    "path": "https://10block.pages.dev/",
-    "external": true
+    "path": "games/10block/index.html",
+    "external": false
+  },
+  {
+    "id": "tetris",
+    "title": "Tetris",
+    "description": "El clásico: encaja las piezas y completa líneas",
+    "emoji": "🟪",
+    "color": "#7c3aed",
+    "icon": null,
+    "path": "games/tetris/index.html",
+    "external": false
+  },
+  {
+    "id": "buscarparejas",
+    "title": "Buscar parejas",
+    "description": "Da la vuelta a las cartas y encuentra las parejas",
+    "emoji": "🃏",
+    "color": "#16a34a",
+    "icon": null,
+    "path": "games/buscarparejas/index.html",
+    "external": false
   }
 ]

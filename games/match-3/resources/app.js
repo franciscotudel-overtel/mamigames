@@ -117,7 +117,7 @@ window.onload = function () {
         {color: "#FDA811", radii: [36, 36, 36, 36]},
         //{color: "#AEADAB", radii: [18, 18, 18, 18]}
     ];
-    let bgColor = {color: "rgb(245, 245, 247)", radii: [0, 0, 0, 0]}
+    let bgColor = {color: "rgb(61, 24, 108)", radii: [0, 0, 0, 0]}
     let selectColor = {color: "rgb(0, 119, 237)", radii: [0, 0, 0, 0]}
     let jokerTile = {
         value: 777,
@@ -892,7 +892,7 @@ window.onload = function () {
         if (t === 'tile') {
             context.save()
             context.beginPath();
-            context.fillStyle = '#ccc';
+            context.fillStyle = 'rgba(255,255,255,0.35)';
             context.roundRect(x + paddingZoomed + 9, y + paddingZoomed + 9, wZoomed === 0 ? 0 : wZoomed - 16, wZoomed === 0 ? 0 : wZoomed - 16, c.radii);
             context.fill();
             context.beginPath();
@@ -912,7 +912,7 @@ window.onload = function () {
         if (t === 'select') {
             context.save()
 
-            context.strokeStyle = '#ccc';
+            context.strokeStyle = 'rgba(255,255,255,0.35)';
             context.setLineDash([level.tileWidth / 2, level.tileWidth / 2]);
             context.lineDashOffset = level.tileWidth * 0.25;
             context.lineWidth = 6;
@@ -923,7 +923,7 @@ window.onload = function () {
             context.stroke();
 
             context.lineWidth = 6;
-            context.strokeStyle = '#424243';
+            context.strokeStyle = '#ffffff';
             context.beginPath();
             context.strokeRect(x, y, level.tileWidth, level.tileHeight);
             context.stroke();
@@ -1117,7 +1117,7 @@ window.onload = function () {
                 context.lineTo(x2 + level.tileWidth * 0.25, y2 - level.tileWidth * 0.25);
                 context.stroke();
 
-                context.strokeStyle = '#424243';
+                context.strokeStyle = '#ffffff';
                 context.lineWidth = 10;
                 context.beginPath();
                 context.moveTo(x2 - level.tileWidth * 0.25, y2 - level.tileWidth * 0.25);
@@ -1133,7 +1133,7 @@ window.onload = function () {
                 context.lineTo(x2 - level.tileWidth * 0.25, y2 + level.tileWidth * 0.25);
                 context.stroke();
 
-                context.strokeStyle = '#424243';
+                context.strokeStyle = '#ffffff';
                 context.lineWidth = 10;
                 context.beginPath();
                 context.moveTo(x2 - level.tileWidth * 0.25, y2 - level.tileWidth * 0.25);
@@ -1142,7 +1142,7 @@ window.onload = function () {
                 context.stroke();
             }
 
-            context.strokeStyle = '#424243';
+            context.strokeStyle = '#ffffff';
             context.lineWidth = 10;
             context.beginPath();
             context.moveTo(x1, y1);

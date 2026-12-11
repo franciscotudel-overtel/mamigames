@@ -3,7 +3,7 @@
 
   const $ = id => document.getElementById(id);
   const home = $('home'), grid = $('grid'), player = $('player'), frame = $('frame');
-  const loading = $('loading'), fab = $('fab'), menu = $('menu');
+  const loading = $('loading'), menu = $('menu');
   let games = [];
   let current = null;
   let wakeLock = null;
@@ -81,6 +81,12 @@
   const guard = document.createElement('style');
   guard.textContent = 'html,body{overscroll-behavior:none!important;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}';
 
+  // Cambia la página del marco sin añadir entradas al historial (así «atrás» siempre vuelve al inicio)
+  function go(url) {
+    try { frame.contentWindow.location.replace(new URL(url, location.href).href); }
+    catch (e) { frame.src = url; }
+  }
+
   function openGame(id, push) {
     const g = games.find(x => x.id === id);
     if (!g) return;
@@ -91,6 +97,7 @@
     current = g;
     if (push) history.pushState({ game: id }, '', '#' + encodeURIComponent(id));
     $('menu-title').textContent = g.title;
+    $('bar-title').textContent = g.title;
     loading.hidden = false;
     player.hidden = false;
     frame.onload = () => {
@@ -98,7 +105,7 @@
       try { frame.contentDocument.head.appendChild(guard.cloneNode(true)); } catch (e) {}
       try { frame.contentWindow.focus(); } catch (e) {}
     };
-    frame.src = g.path;
+    go(g.path);
     keepAwake(true);
   }
 
@@ -106,14 +113,14 @@
     menu.hidden = true;
     player.hidden = true;
     frame.onload = null;
-    frame.src = 'about:blank';   // corta el audio y libera memoria
+    go('about:blank');   // corta el audio y libera memoria
     current = null;
     keepAwake(false);
   }
 
   function goHome() {
-    if (history.state && history.state.game) history.back();   // dispara popstate
-    else { history.replaceState(null, '', location.pathname); closeGameUI(); }
+    history.replaceState(null, '', location.pathname);
+    closeGameUI();
   }
 
   window.addEventListener('popstate', () => {
@@ -128,8 +135,8 @@
   $('m-restart').onclick = () => {
     menu.hidden = true;
     loading.hidden = false;
-    frame.src = 'about:blank';
-    setTimeout(() => { if (current) frame.src = current.path; }, 60);
+    go('about:blank');
+    setTimeout(() => { if (current) go(current.path); }, 60);
   };
   $('m-fs').onclick = toggleFullscreen;
   $('btn-fs-home').onclick = toggleFullscreen;
@@ -139,46 +146,10 @@
   $('m-fs').hidden = !showFs;
   $('btn-fs-home').hidden = !showFs;
 
-  /* ---------- Botón flotante (se puede arrastrar para no tapar nada) ---------- */
-  (function setupFab() {
-    let saved = null;
-    try { saved = JSON.parse(localStorage.getItem('fabPos')); } catch (e) {}
-    const place = (x, y) => {
-      const m = 4, w = fab.offsetWidth || 46;
-      x = Math.max(m, Math.min(innerWidth - w - m, x));
-      y = Math.max(m, Math.min(innerHeight - w - m, y));
-      fab.style.left = x + 'px'; fab.style.top = y + 'px';
-      return [x, y];
-    };
-    if (saved) place(saved[0], saved[1]);
-    window.addEventListener('resize', () => { if (fab.style.left) place(parseFloat(fab.style.left), parseFloat(fab.style.top)); });
-
-    let start = null, moved = false;
-    fab.addEventListener('pointerdown', e => {
-      const r = fab.getBoundingClientRect();
-      start = { px: e.clientX, py: e.clientY, x: r.left, y: r.top };
-      moved = false;
-      fab.setPointerCapture(e.pointerId);
-    });
-    fab.addEventListener('pointermove', e => {
-      if (!start) return;
-      const dx = e.clientX - start.px, dy = e.clientY - start.py;
-      if (!moved && Math.hypot(dx, dy) > 8) { moved = true; fab.classList.add('dragging'); }
-      if (moved) place(start.x + dx, start.y + dy);
-    });
-    const end = () => {
-      if (!start) return;
-      fab.classList.remove('dragging');
-      if (moved) {
-        try { localStorage.setItem('fabPos', JSON.stringify([parseFloat(fab.style.left), parseFloat(fab.style.top)])); } catch (e) {}
-      } else {
-        menu.hidden = false;
-      }
-      start = null;
-    };
-    fab.addEventListener('pointerup', end);
-    fab.addEventListener('pointercancel', () => { start = null; fab.classList.remove('dragging'); });
-  })();
+  /* ---------- Barra superior ---------- */
+  $('bar-home').onclick = () => { menu.hidden = false; };
+  $('bar-menu').onclick = toggleFullscreen;
+  if (!showFs) $('bar-menu').style.visibility = 'hidden';
 
   /* ---------- Instalación ---------- */
   let deferred = null;

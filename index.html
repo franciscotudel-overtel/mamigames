@@ -43,11 +43,17 @@
 
   <!-- Juego en pantalla completa -->
   <div id="player" hidden>
-    <div id="loading"><div class="spinner"></div></div>
-    <iframe id="frame" title="Juego" allow="autoplay; fullscreen; gamepad"></iframe>
-    <button id="fab" aria-label="Menú del juego">
-      <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg>
-    </button>
+    <header id="bar">
+      <button id="bar-home" aria-label="Menú del juego">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg>
+      </button>
+      <div id="bar-title">Juego</div>
+      <button id="bar-menu" aria-label="Pantalla completa">⛶</button>
+    </header>
+    <div id="stage">
+      <div id="loading"><div class="spinner"></div></div>
+      <iframe id="frame" title="Juego" allow="autoplay; fullscreen; gamepad"></iframe>
+    </div>
   </div>
 
   <!-- Menú dentro del juego -->
