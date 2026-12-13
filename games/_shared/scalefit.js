@@ -4,7 +4,7 @@
 (function () {
   var box, canvasSel, W, H, S = 1;
   function fit() {
-    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    var s = Math.min((window.innerWidth - 20) / W, (window.innerHeight - 20) / H);   // 10 px de margen para que se vea el marco
     S = s; box.style.transform = 'scale(' + s + ')';
   }
   window.ScaleFit = {
