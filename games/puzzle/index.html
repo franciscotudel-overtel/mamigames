@@ -33,7 +33,7 @@
       </div></div>
     <div class="opt"><span data-i18n="puzzle.foto">Foto</span>
       <div class="seg" id="seg-src">
-        <button data-v="local" data-i18n="puzzle.mias">📁 Mis fotos</button><button data-v="web" data-i18n="puzzle.web">🌐 Aleatoria de internet</button>
+        <button data-v="local" data-i18n="puzzle.mias">📁 Mis fotos</button><button data-v="web" data-i18n="puzzle.web">🌐 Aleatoria de internet</button><button data-v="device" data-i18n="puzzle.dispositivo">📷 Elegir de mi dispositivo</button>
       </div></div>
     <p id="menu-msg"></p>
     <button class="t-btn primary" id="b-play" data-i18n="compartido.jugar">Jugar</button>
@@ -46,6 +46,7 @@
     <button class="t-btn primary" id="b-again" data-i18n="puzzle.otra">Otra foto</button>
     <button class="t-btn" id="b-opts" data-i18n="puzzle.opciones">Cambiar opciones</button>
   </div>
+  <input type="file" id="file" accept="image/*" hidden>
   <script src="puzzle.js"></script>
 </body>
 </html>

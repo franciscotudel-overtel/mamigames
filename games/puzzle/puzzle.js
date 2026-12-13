@@ -4,7 +4,8 @@
   let n = 4, src = 'local', pos, empty, trail, moves, hints, t0, timer, solved, locked, img, fotos = [], lastFoto = '';
   const store = { get(k, d) { try { return localStorage.getItem('puzzle-' + k) || d; } catch (e) { return d; } },
                   set(k, v) { try { localStorage.setItem('puzzle-' + k, v); } catch (e) {} } };
-  n = +store.get('size', 4); src = store.get('src', 'local');
+  n = +store.get('size', 4); src = store.get('src', 'local'); if (src === 'device') src = 'local';   // la foto del dispositivo solo vive mientras la app está abierta
+  let devImg = null;
 
   const key = () => pos.join(',');
   const goal = () => pos.every((p, i) => p === i);
@@ -17,7 +18,28 @@
   function preload(url) {
     return new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(url); i.onerror = ko; i.src = url; });
   }
+  /* foto del dispositivo: se recorta al cuadrado central y se reduce a 1000 px */
+  function squareFromFile(file) {
+    return new Promise((ok, ko) => {
+      const u = URL.createObjectURL(file), i = new Image();
+      i.onload = () => {
+        const w = i.naturalWidth, h = i.naturalHeight, m = Math.min(w, h), S = Math.min(1000, m);
+        const c = document.createElement('canvas'); c.width = c.height = S;
+        c.getContext('2d').drawImage(i, (w - m) / 2, (h - m) / 2, m, m, 0, 0, S, S);
+        URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', .9));
+      };
+      i.onerror = () => { URL.revokeObjectURL(u); ko(); };
+      i.src = u;
+    });
+  }
+  $('file').addEventListener('change', async () => {
+    const f = $('file').files[0]; $('file').value = ''; if (!f) return;
+    try { devImg = await squareFromFile(f); src = 'device'; newGame(); }
+    catch (e) { flash(I18N.t('puzzle.fotoMala')); $('menu').hidden = false; }
+  });
+  const askFile = () => $('file').click();
   async function pickPhoto() {
+    if (src === 'device' && devImg) return devImg;
     if (src === 'web') {
       try { return await preload(`https://picsum.photos/1000/1000?random=${Date.now()}`); }
       catch (e) { $('menu-msg').textContent = ''; flash(I18N.t('puzzle.sinConexion')); }
@@ -126,13 +148,13 @@
     document.querySelectorAll('#seg-src button').forEach(b => b.classList.toggle('on', b.dataset.v === src));
   }
   document.querySelectorAll('#seg-size button').forEach(b => b.onclick = () => { n = +b.dataset.v; store.set('size', n); mark(); });
-  document.querySelectorAll('#seg-src button').forEach(b => b.onclick = () => { src = b.dataset.v; store.set('src', src); mark(); });
+  document.querySelectorAll('#seg-src button').forEach(b => b.onclick = () => { if (b.dataset.v === 'device') return askFile(); src = b.dataset.v; store.set('src', src); mark(); });
   function openMenu() { flash(''); mark(); $('b-cancel').hidden = !img || solved; $('menu').hidden = false; $('win').hidden = true; }
   $('b-play').onclick = newGame;
   $('b-cancel').onclick = () => $('menu').hidden = true;
   $('b-new').onclick = openMenu;
   $('b-opts').onclick = openMenu;
-  $('b-again').onclick = newGame;
+  $('b-again').onclick = () => src === 'device' ? askFile() : newGame();
   $('b-hint').onclick = hint;
   const pk = $('b-peek');
   pk.addEventListener('pointerdown', e => { e.preventDefault(); peek(true); });
