@@ -152,5 +152,38 @@
     "path": "games/bounceit/index.html",
     "external": false,
     "added": "2026-12-13"
+  },
+  {
+    "id": "g2048",
+    "title": "2048",
+    "description": "Une fichas iguales hasta llegar a la del 2048",
+    "emoji": "🔢",
+    "color": "#f59e0b",
+    "icon": null,
+    "path": "games/g2048/index.html",
+    "external": false,
+    "added": "2026-12-13"
+  },
+  {
+    "id": "sudoku",
+    "title": "Sudoku",
+    "description": "Rellena la cuadrícula sin repetir números, sin prisas",
+    "emoji": "🧮",
+    "color": "#7c3aed",
+    "icon": null,
+    "path": "games/sudoku/index.html",
+    "external": false,
+    "added": "2026-12-13"
+  },
+  {
+    "id": "brisca",
+    "title": "Brisca",
+    "description": "El clásico juego de cartas contra la máquina, con baraja española",
+    "emoji": "🎴",
+    "color": "#b45309",
+    "icon": null,
+    "path": "games/brisca/index.html",
+    "external": false,
+    "added": "2026-12-13"
   }
 ]
