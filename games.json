@@ -7,7 +7,8 @@
     "color": "#ec4899",
     "icon": "games/candy-crash/assets/images/red-candy.png",
     "path": "games/candy-crash/index.html",
-    "external": false
+    "external": false,
+    "added": ""
   },
   {
     "id": "match-3",
@@ -17,7 +18,8 @@
     "color": "#2563eb",
     "icon": "games/match-3/resources/favicons/android-chrome-192x192.png",
     "path": "games/match-3/index.html",
-    "external": false
+    "external": false,
+    "added": ""
   },
   {
     "id": "pez-tras-pez",
@@ -27,7 +29,8 @@
     "color": "#0891b2",
     "icon": null,
     "path": "games/pez-tras-pez/index.html",
-    "external": false
+    "external": false,
+    "added": ""
   },
   {
     "id": "10block",
@@ -37,7 +40,8 @@
     "color": "#0ea5e9",
     "icon": null,
     "path": "games/10block/index.html",
-    "external": false
+    "external": false,
+    "added": ""
   },
   {
     "id": "tetris",
@@ -47,7 +51,8 @@
     "color": "#7c3aed",
     "icon": null,
     "path": "games/tetris/index.html",
-    "external": false
+    "external": false,
+    "added": ""
   },
   {
     "id": "buscarparejas",
@@ -57,7 +62,8 @@
     "color": "#16a34a",
     "icon": null,
     "path": "games/buscarparejas/index.html",
-    "external": false
+    "external": false,
+    "added": ""
   },
   {
     "id": "puzzle",
@@ -67,7 +73,8 @@
     "color": "#0ea5e9",
     "icon": null,
     "path": "games/puzzle/index.html",
-    "external": false
+    "external": false,
+    "added": ""
   },
   {
     "id": "guinote",
@@ -77,6 +84,73 @@
     "color": "#b45309",
     "icon": null,
     "path": "games/guinote/index.html",
-    "external": false
+    "external": false,
+    "added": ""
+  },
+  {
+    "id": "floodit",
+    "title": "Inunda",
+    "description": "Pinta el tablero de un solo color en pocos movimientos",
+    "emoji": "🎨",
+    "color": "#0ea5e9",
+    "icon": null,
+    "path": "games/floodit/index.html",
+    "external": false,
+    "added": "2026-12-13"
+  },
+  {
+    "id": "sweepit",
+    "title": "Buscaminas",
+    "description": "Descubre las casillas sin pisar ninguna mina",
+    "emoji": "💣",
+    "color": "#64748b",
+    "icon": null,
+    "path": "games/sweepit/index.html",
+    "external": false,
+    "added": "2026-12-13"
+  },
+  {
+    "id": "snakeit",
+    "title": "La serpiente",
+    "description": "Come manzanas y crece sin morderte la cola",
+    "emoji": "🐍",
+    "color": "#65a30d",
+    "icon": null,
+    "path": "games/snakeit/index.html",
+    "external": false,
+    "added": "2026-12-13"
+  },
+  {
+    "id": "wordle",
+    "title": "Wordle",
+    "description": "Adivina la palabra secreta de cinco letras en seis intentos",
+    "emoji": "🔤",
+    "color": "#16a34a",
+    "icon": null,
+    "path": "games/wordle/index.html",
+    "external": false,
+    "added": "2026-12-13"
+  },
+  {
+    "id": "brickit",
+    "title": "Rompeladrillos",
+    "description": "Rompe todos los ladrillos con la bola: 20 niveles",
+    "emoji": "🧱",
+    "color": "#dc2626",
+    "icon": null,
+    "path": "games/brickit/index.html",
+    "external": false,
+    "added": "2026-12-13"
+  },
+  {
+    "id": "bounceit",
+    "title": "Rebota y sube",
+    "description": "Salta de plataforma en plataforma sin parar de subir",
+    "emoji": "🏀",
+    "color": "#f59e0b",
+    "icon": null,
+    "path": "games/bounceit/index.html",
+    "external": false,
+    "added": "2026-12-13"
   }
 ]

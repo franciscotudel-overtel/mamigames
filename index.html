@@ -36,7 +36,18 @@
       </div>
     </header>
 
-    <section id="grid" class="grid" aria-label="Juegos" data-i18n-attr="aria-label:app.games"></section>
+    <section id="sec-fav" class="sec" hidden>
+      <h2 data-i18n="app.favs">⭐ Mis favoritos</h2>
+      <div id="grid-fav" class="grid"></div>
+    </section>
+    <section id="sec-new" class="sec" hidden>
+      <h2 data-i18n="app.new">🆕 Novedades</h2>
+      <div id="grid-new" class="grid"></div>
+    </section>
+    <section class="sec">
+      <h2 id="h-all" data-i18n="app.all">Todos los juegos (A–Z)</h2>
+      <div id="grid" class="grid" aria-label="Juegos" data-i18n-attr="aria-label:app.games"></div>
+    </section>
 
     <p id="ios-hint" class="hint" data-i18n-html="app.iosHint_html" hidden>Para instalarla en el iPad/iPhone: pulsa <b>Compartir</b> <span aria-hidden="true">⬆️</span> y luego <b>«Añadir a pantalla de inicio»</b>.</p>
     <p class="hint" data-i18n-html="app.creditsNote_html">Los juegos son obra de sus autores originales. <a href="#creditos" id="link-credits">Ver créditos y licencias</a></p>
@@ -96,6 +107,22 @@
       <article class="cr-card">
         <h3>🃏 <span data-i18n="game.buscarparejas.title">Buscar parejas</span></h3>
         <p data-i18n-html="creditos.parejas.texto_html">Juego sencillo aportado por el propietario del proyecto (<code>buscarparejas.html</code>) y adaptado a la aplicación.</p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🎨 <span data-i18n="game.floodit.title">Inunda</span> · 💣 <span data-i18n="game.sweepit.title">Buscaminas</span> · 🐍 <span data-i18n="game.snakeit.title">La serpiente</span> · 🧱 <span data-i18n="game.brickit.title">Rompeladrillos</span> · 🏀 <span data-i18n="game.bounceit.title">Rebota y sube</span></h3>
+        <p data-i18n-html="creditos.tvanas.autor_html"><b>Autor:</b> Thijs van As (<a href="https://tvanas.nl" target="_blank" rel="noopener">tvanas.nl</a>, <a href="https://github.com/tvanas" target="_blank" rel="noopener">@tvanas</a>). Sus juegos originales son FloodIt, SweepIt, SnakeIt, BrickIt y BounceIt.</p>
+        <p data-i18n-html="creditos.tvanas.repo_html"><b>Repositorio:</b> <a href="https://github.com/tvanas/html5-games" target="_blank" rel="noopener">github.com/tvanas/html5-games</a></p>
+        <p data-i18n-html="creditos.tvanas.licencia_html"><b>Licencia:</b> MIT, © 2010-2017 Thijs van As. <a href="games/_shared/LICENSE-tvanas-html5-games.txt" target="_blank" rel="noopener">Ver el texto de la licencia</a></p>
+        <p class="cr-mod" data-i18n="creditos.tvanas.cambios">Cambios aquí: Rompeladrillos y Rebota y sube usan su código original, escalado a la pantalla y traducido. Inunda, Buscaminas y La serpiente son versiones reescritas para esta aplicación a partir de sus juegos (botones grandes, tamaño adaptable, traducción).</p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🔤 <span data-i18n="game.wordle.title">Wordle</span></h3>
+        <p data-i18n-html="creditos.wordle.autor_html"><b>Autor de la versión en español:</b> Daniel Rouco (<a href="https://github.com/danielrouco" target="_blank" rel="noopener">@danielrouco</a>), <a href="https://github.com/danielrouco/wordle" target="_blank" rel="noopener">danielrouco/wordle</a>. De ahí salen la lista de palabras comunes y las palabras aceptadas. Wordle® es un juego creado por Josh Wardle.</p>
+        <p data-i18n-html="creditos.wordle.diccionario_html"><b>Diccionario:</b> <a href="https://github.com/JorgeDuenasLerin/diccionario-espanol-txt" target="_blank" rel="noopener">JorgeDuenasLerin/diccionario-espanol-txt</a>, usado para el modo «Todo el diccionario».</p>
+        <p data-i18n-html="creditos.wordle.licencia_html"><b>Licencia:</b> ninguno de los dos repositorios incluye un archivo de licencia que hayamos visto, así que los derechos siguen siendo de sus autores.</p>
+        <p class="cr-mod" data-i18n="creditos.wordle.cambios">Cambios aquí: el programa se ha escrito de nuevo para esta aplicación (teclado en pantalla, dos modos de palabras, adaptación a la pantalla); solo se reutilizan las listas de palabras.</p>
       </article>
 
       <article class="cr-card">

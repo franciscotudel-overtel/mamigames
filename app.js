@@ -49,23 +49,58 @@
   /* ---------- Lista de juegos ---------- */
   function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
-  function render() {
-    grid.innerHTML = '';
+  /* favoritos (se guardan en este dispositivo) */
+  const FAV_KEY = 'favs';
+  const loadFavs = () => { try { return new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]')); } catch (e) { return new Set(); } };
+  let favs = loadFavs();
+  function toggleFav(id) {
+    if (favs.has(id)) favs.delete(id); else favs.add(id);
+    try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch (e) {}
+    render(false);
+  }
+
+  /* «nuevo» = añadido en los últimos NEW_DAYS días (campo "added": "AAAA-MM-DD" de game.json) */
+  const NEW_DAYS = 30;
+  const addedTime = g => { const d = Date.parse(g.added || ''); return isNaN(d) ? 0 : d; };
+  const isNew = g => { const d = addedTime(g); return d > 0 && (Date.now() - d) / 864e5 <= NEW_DAYS; };
+
+  const byTitle = (a, b) => gt(a, 'title').localeCompare(gt(b, 'title'), (window.I18N && I18N.lang) || 'es', { sensitivity: 'base', numeric: true });
+
+  function card(g, i, animate) {
+    const wrap = document.createElement('div');
+    wrap.className = 'card';
+    wrap.style.setProperty('--c', g.color || '#6366f1');
+    if (animate) wrap.style.animationDelay = Math.min(i, 12) * 50 + 'ms'; else wrap.style.animation = 'none';
+    const art = g.icon ? `<img src="${esc(g.icon)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'${esc(g.emoji || '🎮')}'}))">`
+                       : `<span class="emoji">${esc(g.emoji || '🎮')}</span>`;
+    const badge = isNew(g) ? `<span class="badge-new">${esc(t('app.newBadge'))}</span>` : '';
+    wrap.innerHTML = `<button class="cbtn"><div class="art">${art}${badge}</div>
+      <div class="info"><div class="name">${esc(gt(g, 'title'))}</div>
+      <div class="desc">${esc(gt(g, 'desc') || '')}</div>
+      <span class="play">${esc(t('app.play'))}</span></div></button>`;
+    wrap.firstChild.addEventListener('click', () => openGame(g.id, true));
+    const on = favs.has(g.id);
+    const f = document.createElement('button');
+    f.className = 'fav' + (on ? ' on' : '');
+    f.textContent = on ? '★' : '☆';
+    f.setAttribute('aria-pressed', on);
+    f.setAttribute('aria-label', t(on ? 'app.favRemove' : 'app.favAdd', { title: gt(g, 'title') }));
+    f.addEventListener('click', e => { e.stopPropagation(); toggleFav(g.id); });
+    wrap.appendChild(f);
+    return wrap;
+  }
+
+  function fill(el, list, animate) { el.innerHTML = ''; list.forEach((g, i) => el.appendChild(card(g, i, animate))); }
+
+  function render(animate = true) {
     $('empty').hidden = games.length > 0;
-    games.forEach((g, i) => {
-      const b = document.createElement('button');
-      b.className = 'card';
-      b.style.setProperty('--c', g.color || '#6366f1');
-      b.style.animationDelay = (i * 70) + 'ms';
-      const art = g.icon ? `<img src="${esc(g.icon)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emoji',textContent:'${esc(g.emoji || '🎮')}'}))">`
-                         : `<span class="emoji">${esc(g.emoji || '🎮')}</span>`;
-      b.innerHTML = `<div class="art">${art}</div>
-        <div class="info"><div class="name">${esc(gt(g, 'title'))}</div>
-        <div class="desc">${esc(gt(g, 'desc') || '')}</div>
-        <span class="play">${esc(t('app.play'))}</span></div>`;
-      b.addEventListener('click', () => openGame(g.id, true));
-      grid.appendChild(b);
-    });
+    const all = games.slice().sort(byTitle);
+    const fav = all.filter(g => favs.has(g.id));
+    const nw = games.filter(isNew).sort((a, b) => addedTime(b) - addedTime(a) || byTitle(a, b));
+    $('sec-fav').hidden = !fav.length;
+    $('sec-new').hidden = !nw.length;
+    $('h-all').hidden = !fav.length && !nw.length;   // sin otras listas, el título sobra
+    fill($('grid-fav'), fav, animate); fill($('grid-new'), nw, animate); fill(grid, all, animate);
   }
 
   async function loadGames() {

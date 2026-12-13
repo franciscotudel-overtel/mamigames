@@ -38,7 +38,9 @@ El archivo `.nojekyll` es imprescindible (sin él GitHub ignora la carpeta `game
          "exclude": ["README.md", "capturas/*"]
        }
 
-   (`icon`, `order` y `exclude` son opcionales; `entry` por defecto es `index.html`.)
+   (`icon`, `order`, `added` y `exclude` son opcionales; `entry` por defecto es `index.html`.)
+   `added` es la fecha de alta (`"AAAA-MM-DD"`): durante 30 días el juego sale en «Novedades» y con la etiqueta NUEVO.
+   `order` ya no determina el orden de la pantalla principal: los juegos salen **por orden alfabético** del título en el idioma elegido.
 3. Ejecuta `python build.py` (o doble clic en `actualizar.bat` en Windows).
    Esto actualiza `games.json` y la lista de archivos para uso sin conexión.
 4. Vuelve a subir la carpeta. Los dispositivos se actualizan solos la próxima vez que se abra la app con internet.
@@ -85,3 +87,13 @@ Copia las fotos en `games/puzzle/fotos/` (jpg, png o webp; mejor cuadradas o cas
 ## Idiomas
 
 Todos los textos están en la carpeta `idiomas/` (un archivo por idioma: español e inglés). Para traducir o añadir un idioma, mira `idiomas/LEEME.md`. Al crear un juego nuevo, pon sus textos allí y añade sus claves `game.<id>.title` y `game.<id>.desc`.
+
+## Pantalla principal: favoritos y novedades
+- **Favoritos:** cada tarjeta tiene una estrella (☆/★). Los favoritos aparecen arriba, en «Mis favoritos», y se guardan en el propio dispositivo (cada tablet o móvil tiene los suyos).
+- **Novedades:** los juegos con `added` de los últimos 30 días (cambia `NEW_DAYS` en `app.js` si quieres otro plazo).
+- **Todos los juegos (A–Z):** la lista completa ordenada alfabéticamente.
+
+## Juegos de Thijs van As y Wordle
+- Rompeladrillos (BrickIt) y Rebota y sube (BounceIt) usan el código original, escalado a la pantalla con `games/_shared/scalefit.js`; los textos que dibujan en el canvas se traducen con `lang.js` de cada juego (si cambias un texto en `idiomas/*.json`, ese `lang.js` lo recoge solo).
+- Inunda, Buscaminas y La serpiente están reescritos con el aspecto común (`games/_shared/simple.css`).
+- Wordle usa `games/wordle/palabras.js` (listas de palabras de 5 letras sin tildes, generadas a partir de las listas de los repositorios citados en Créditos).

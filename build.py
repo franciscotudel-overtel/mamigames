@@ -119,6 +119,7 @@ def main():
             "icon": f"games/{name}/{icon}" if icon else None,
             "path": external or f"games/{name}/{entry}",
             "external": bool(external),
+            "added": cfg.get("added", ""),
             "order": cfg.get("order", 100),
         })
     games.sort(key=lambda g: (g["order"], g["title"].lower()))
