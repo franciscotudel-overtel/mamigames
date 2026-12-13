@@ -92,7 +92,37 @@
 
   function fill(el, list, animate) { el.innerHTML = ''; list.forEach((g, i) => el.appendChild(card(g, i, animate))); }
 
-  /* pestañas: Favoritos (al arrancar), Todos (A–Z) y Nuevos */
+  /* buscador: texto + etiquetas (se combinan: el juego debe cumplir todo) */
+  const selTags = new Set(); let query = '';
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const tagLabel = id => t('tag.' + id);
+  function matches(g) {
+    if ([...selTags].some(x => !(g.tags || []).includes(x))) return false;
+    const q = norm(query).trim(); if (!q) return true;
+    const hay = norm([gt(g, 'title'), gt(g, 'desc'), ...(g.tags || []).map(tagLabel)].join(' '));
+    return q.split(/\s+/).every(w => hay.includes(w));
+  }
+  function renderCloud() {
+    const cnt = {}; games.forEach(g => (g.tags || []).forEach(x => cnt[x] = (cnt[x] || 0) + 1));
+    const ids = Object.keys(cnt).sort((a, b) => tagLabel(a).localeCompare(tagLabel(b), (window.I18N && I18N.lang) || 'es', { sensitivity: 'base' }));
+    const max = Math.max(1, ...Object.values(cnt)), box = $('cloud'); box.innerHTML = '';
+    ids.forEach(id => {
+      const r = cnt[id] / max, b = document.createElement('button');
+      b.className = 'tagc s' + (r > .75 ? 4 : r > .5 ? 3 : r > .3 ? 2 : 1) + (selTags.has(id) ? ' on' : '');
+      b.setAttribute('aria-pressed', selTags.has(id));
+      b.innerHTML = esc(tagLabel(id)) + '<small>' + cnt[id] + '</small>';
+      b.addEventListener('click', () => { if (selTags.has(id)) selTags.delete(id); else selTags.add(id); render(false); });
+      box.appendChild(b);
+    });
+    if (selTags.size || query) {
+      const c = document.createElement('button'); c.className = 'tagc clear'; c.textContent = t('app.quitarFiltros');
+      c.addEventListener('click', () => { selTags.clear(); query = ''; $('q').value = ''; render(false); });
+      box.appendChild(c);
+    }
+  }
+  $('q').addEventListener('input', e => { query = e.target.value; render(false); });
+
+  /* pestañas: Favoritos (al arrancar), Todos (A–Z), Nuevos y Buscar */
   let tab = 'fav';
   function setTab(x) { tab = x; render(); }
   document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
@@ -104,20 +134,23 @@
     const lists = {
       fav: all.filter(g => favs.has(g.id)),
       all,
-      new: games.filter(isNew).sort((a, b) => addedTime(b) - addedTime(a) || byTitle(a, b))
+      new: games.filter(isNew).sort((a, b) => addedTime(b) - addedTime(a) || byTitle(a, b)),
+      find: all.filter(matches)
     };
+    $('finder').hidden = tab !== 'find';
     document.querySelectorAll('.tab').forEach(b => {
       const on = b.dataset.tab === tab;
       b.classList.toggle('on', on); b.setAttribute('aria-selected', on);
       let c = b.querySelector('.n'); if (!c) { c = document.createElement('span'); c.className = 'n'; b.appendChild(c); }
-      c.textContent = lists[b.dataset.tab].length;
+      c.textContent = b.dataset.tab === 'find' ? '' : lists[b.dataset.tab].length; c.hidden = b.dataset.tab === 'find';
     });
     const list = lists[tab];
     fill(grid, list, animate);
+    if (tab === 'find') { renderCloud(); $('fcount').textContent = list.length ? t('app.resultados', { n: list.length }) : ''; }
     const none = !list.length && games.length > 0;
     $('tab-empty').hidden = !none;
     if (none) {
-      $('tab-empty-text').innerHTML = t(tab === 'fav' ? 'app.favEmpty_html' : 'app.newEmpty_html');
+      $('tab-empty-text').innerHTML = tab === 'find' ? esc(t('app.buscarNada')) : t(tab === 'fav' ? 'app.favEmpty_html' : 'app.newEmpty_html');
       $('tab-empty-btn').hidden = tab !== 'fav';
     }
   }

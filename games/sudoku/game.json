@@ -4,5 +4,11 @@
   "emoji": "🧮",
   "color": "#7c3aed",
   "order": 16,
-  "added": "2026-12-13"
+  "added": "2026-12-13",
+  "tags": [
+    "numeros",
+    "logica",
+    "tranquilo",
+    "clasico"
+  ]
 }

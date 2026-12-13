@@ -12,5 +12,9 @@
     "assets/background.jpg",
     "assets/candy-crush-background-2.png",
     "assets/icons/*"
+  ],
+  "tags": [
+    "puzles",
+    "tranquilo"
   ]
 }

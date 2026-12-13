@@ -8,7 +8,11 @@
     "icon": "games/candy-crash/assets/images/red-candy.png",
     "path": "games/candy-crash/index.html",
     "external": false,
-    "added": ""
+    "added": "",
+    "tags": [
+      "puzles",
+      "tranquilo"
+    ]
   },
   {
     "id": "match-3",
@@ -19,7 +23,11 @@
     "icon": "games/match-3/resources/favicons/android-chrome-192x192.png",
     "path": "games/match-3/index.html",
     "external": false,
-    "added": ""
+    "added": "",
+    "tags": [
+      "puzles",
+      "tranquilo"
+    ]
   },
   {
     "id": "pez-tras-pez",
@@ -30,7 +38,10 @@
     "icon": null,
     "path": "games/pez-tras-pez/index.html",
     "external": false,
-    "added": ""
+    "added": "",
+    "tags": [
+      "reflejos"
+    ]
   },
   {
     "id": "10block",
@@ -41,7 +52,11 @@
     "icon": null,
     "path": "games/10block/index.html",
     "external": false,
-    "added": ""
+    "added": "",
+    "tags": [
+      "puzles",
+      "logica"
+    ]
   },
   {
     "id": "tetris",
@@ -52,7 +67,12 @@
     "icon": null,
     "path": "games/tetris/index.html",
     "external": false,
-    "added": ""
+    "added": "",
+    "tags": [
+      "puzles",
+      "reflejos",
+      "clasico"
+    ]
   },
   {
     "id": "buscarparejas",
@@ -63,7 +83,11 @@
     "icon": null,
     "path": "games/buscarparejas/index.html",
     "external": false,
-    "added": ""
+    "added": "",
+    "tags": [
+      "memoria",
+      "tranquilo"
+    ]
   },
   {
     "id": "puzzle",
@@ -74,7 +98,12 @@
     "icon": null,
     "path": "games/puzzle/index.html",
     "external": false,
-    "added": ""
+    "added": "",
+    "tags": [
+      "puzles",
+      "fotos",
+      "tranquilo"
+    ]
   },
   {
     "id": "guinote",
@@ -85,7 +114,13 @@
     "icon": null,
     "path": "games/guinote/index.html",
     "external": false,
-    "added": ""
+    "added": "",
+    "tags": [
+      "cartas",
+      "estrategia",
+      "maquina",
+      "clasico"
+    ]
   },
   {
     "id": "floodit",
@@ -96,7 +131,12 @@
     "icon": null,
     "path": "games/floodit/index.html",
     "external": false,
-    "added": "2026-12-13"
+    "added": "2026-12-13",
+    "tags": [
+      "logica",
+      "estrategia",
+      "tranquilo"
+    ]
   },
   {
     "id": "sweepit",
@@ -107,7 +147,11 @@
     "icon": null,
     "path": "games/sweepit/index.html",
     "external": false,
-    "added": "2026-12-13"
+    "added": "2026-12-13",
+    "tags": [
+      "logica",
+      "clasico"
+    ]
   },
   {
     "id": "snakeit",
@@ -118,7 +162,11 @@
     "icon": null,
     "path": "games/snakeit/index.html",
     "external": false,
-    "added": "2026-12-13"
+    "added": "2026-12-13",
+    "tags": [
+      "reflejos",
+      "clasico"
+    ]
   },
   {
     "id": "wordle",
@@ -129,7 +177,11 @@
     "icon": null,
     "path": "games/wordle/index.html",
     "external": false,
-    "added": "2026-12-13"
+    "added": "2026-12-13",
+    "tags": [
+      "palabras",
+      "logica"
+    ]
   },
   {
     "id": "brickit",
@@ -140,7 +192,11 @@
     "icon": null,
     "path": "games/brickit/index.html",
     "external": false,
-    "added": "2026-12-13"
+    "added": "2026-12-13",
+    "tags": [
+      "reflejos",
+      "clasico"
+    ]
   },
   {
     "id": "bounceit",
@@ -151,7 +207,10 @@
     "icon": null,
     "path": "games/bounceit/index.html",
     "external": false,
-    "added": "2026-12-13"
+    "added": "2026-12-13",
+    "tags": [
+      "reflejos"
+    ]
   },
   {
     "id": "g2048",
@@ -162,7 +221,12 @@
     "icon": null,
     "path": "games/g2048/index.html",
     "external": false,
-    "added": "2026-12-13"
+    "added": "2026-12-13",
+    "tags": [
+      "numeros",
+      "logica",
+      "puzles"
+    ]
   },
   {
     "id": "sudoku",
@@ -173,7 +237,13 @@
     "icon": null,
     "path": "games/sudoku/index.html",
     "external": false,
-    "added": "2026-12-13"
+    "added": "2026-12-13",
+    "tags": [
+      "numeros",
+      "logica",
+      "tranquilo",
+      "clasico"
+    ]
   },
   {
     "id": "brisca",
@@ -184,7 +254,13 @@
     "icon": null,
     "path": "games/brisca/index.html",
     "external": false,
-    "added": "2026-12-13"
+    "added": "2026-12-13",
+    "tags": [
+      "cartas",
+      "estrategia",
+      "maquina",
+      "clasico"
+    ]
   },
   {
     "id": "mahjong",
@@ -195,7 +271,13 @@
     "icon": null,
     "path": "games/mahjong/index.html",
     "external": false,
-    "added": "2026-12-13"
+    "added": "2026-12-13",
+    "tags": [
+      "tablero",
+      "puzles",
+      "tranquilo",
+      "clasico"
+    ]
   },
   {
     "id": "simon",
@@ -206,7 +288,11 @@
     "icon": null,
     "path": "games/simon/index.html",
     "external": false,
-    "added": "2026-12-13"
+    "added": "2026-12-13",
+    "tags": [
+      "memoria",
+      "musica"
+    ]
   },
   {
     "id": "conecta4",
@@ -217,7 +303,13 @@
     "icon": null,
     "path": "games/conecta4/index.html",
     "external": false,
-    "added": "2026-12-13"
+    "added": "2026-12-13",
+    "tags": [
+      "tablero",
+      "estrategia",
+      "maquina",
+      "clasico"
+    ]
   },
   {
     "id": "crucigrama",
@@ -228,6 +320,27 @@
     "icon": null,
     "path": "games/crucigrama/index.html",
     "external": false,
-    "added": "2026-12-13"
+    "added": "2026-12-13",
+    "tags": [
+      "palabras",
+      "logica",
+      "tranquilo"
+    ]
+  },
+  {
+    "id": "tuberia",
+    "title": "Tubería",
+    "description": "Une los números en orden y rellena todas las casillas con un solo trazo",
+    "emoji": "🔗",
+    "color": "#d97706",
+    "icon": null,
+    "path": "games/tuberia/index.html",
+    "external": false,
+    "added": "2026-12-13",
+    "tags": [
+      "logica",
+      "puzles",
+      "tranquilo"
+    ]
   }
 ]

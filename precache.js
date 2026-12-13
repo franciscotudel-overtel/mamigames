@@ -1,5 +1,5 @@
 self.PRECACHE = {
- "version": "e466aa7db0",
+ "version": "bde38f2ec6",
  "files": [
   "./",
   "app.css",
@@ -656,6 +656,9 @@ self.PRECACHE = {
   "games/tetris/index.html",
   "games/tetris/tetris.css",
   "games/tetris/tetris.js",
+  "games/tuberia/index.html",
+  "games/tuberia/tuberia.css",
+  "games/tuberia/tuberia.js",
   "games/wordle/index.html",
   "games/wordle/palabras.js",
   "games/wordle/wordle.css",

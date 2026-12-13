@@ -5,5 +5,16 @@
   "emoji": "🧩",
   "color": "#2563eb",
   "order": 2,
-  "exclude": ["README.md", "LICENSE", "screenshot.png", "manifest.json", "match3.html", "match3-example.js"]
+  "exclude": [
+    "README.md",
+    "LICENSE",
+    "screenshot.png",
+    "manifest.json",
+    "match3.html",
+    "match3-example.js"
+  ],
+  "tags": [
+    "puzles",
+    "tranquilo"
+  ]
 }

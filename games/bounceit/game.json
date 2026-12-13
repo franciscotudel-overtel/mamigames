@@ -7,5 +7,8 @@
   "added": "2026-12-13",
   "exclude": [
     "img/bounceit-splash.png"
+  ],
+  "tags": [
+    "reflejos"
   ]
 }

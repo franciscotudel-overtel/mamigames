@@ -4,5 +4,9 @@
   "emoji": "🔤",
   "color": "#16a34a",
   "order": 12,
-  "added": "2026-12-13"
+  "added": "2026-12-13",
+  "tags": [
+    "palabras",
+    "logica"
+  ]
 }

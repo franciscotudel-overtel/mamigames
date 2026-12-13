@@ -88,11 +88,18 @@ Copia las fotos en `games/puzzle/fotos/` (jpg, png o webp; mejor cuadradas o cas
 
 Todos los textos están en la carpeta `idiomas/` (un archivo por idioma: español e inglés). Para traducir o añadir un idioma, mira `idiomas/LEEME.md`. Al crear un juego nuevo, pon sus textos allí y añade sus claves `game.<id>.title` y `game.<id>.desc`.
 
+## Etiquetas y búsqueda
+Cada juego lleva en su `game.json` una lista `"tags"`, por ejemplo `"tags": ["cartas", "estrategia", "maquina"]`. La pestaña **🔎 Buscar** muestra la nube de etiquetas (más grandes las que tienen más juegos), un cuadro de búsqueda por nombre/descripción/etiqueta, y los resultados; las etiquetas elegidas se combinan (el juego debe tener todas).
+- Etiquetas disponibles: cartas, tablero, logica, palabras, numeros, memoria, reflejos, puzles, estrategia, tranquilo, clasico, musica, fotos, maquina.
+- Para **crear una etiqueta nueva**: úsala en un `game.json` y añade su traducción en `idiomas/es.json` y `en.json` con la clave `tag.<id>` (p. ej. `"tag.dados": "Dados"`). `build.py` avisa si a un juego le faltan etiquetas o si una etiqueta no tiene traducción.
+- Al **añadir un juego nuevo**: ponle sus etiquetas en el `game.json`.
+
 ## Pantalla principal: pestañas
-Tres pestañas arriba, con el número de juegos de cada una:
+Cuatro pestañas arriba (las tres primeras con el número de juegos):
 - **⭐ Favoritos:** es la que se ve al arrancar. Si todavía no hay ningún favorito, se arranca en «Todos».
 - **Todos:** todos los juegos por orden alfabético (según el idioma elegido). Cada tarjeta tiene una estrella (☆/★) para añadirla o quitarla de favoritos.
 - **🆕 Nuevos:** los juegos con `added` de los últimos 30 días (cambia `NEW_DAYS` en `app.js`), el más reciente primero.
+- **🔎 Buscar:** nube de etiquetas y buscador (ver arriba).
 Los favoritos se guardan en el propio dispositivo (cada tablet o móvil tiene los suyos).
 
 ## Simon dice y Conecta 4 / tres en raya

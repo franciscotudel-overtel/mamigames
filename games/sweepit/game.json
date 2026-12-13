@@ -4,5 +4,9 @@
   "emoji": "💣",
   "color": "#64748b",
   "order": 10,
-  "added": "2026-12-13"
+  "added": "2026-12-13",
+  "tags": [
+    "logica",
+    "clasico"
+  ]
 }

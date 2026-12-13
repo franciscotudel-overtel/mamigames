@@ -4,5 +4,11 @@
   "emoji": "🎴",
   "color": "#b45309",
   "order": 17,
-  "added": "2026-12-13"
+  "added": "2026-12-13",
+  "tags": [
+    "cartas",
+    "estrategia",
+    "maquina",
+    "clasico"
+  ]
 }

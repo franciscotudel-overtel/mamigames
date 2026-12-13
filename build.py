@@ -120,8 +120,19 @@ def main():
             "path": external or f"games/{name}/{entry}",
             "external": bool(external),
             "added": cfg.get("added", ""),
+            "tags": cfg.get("tags", []),
             "order": cfg.get("order", 100),
         })
+    try:
+        es = json.load(open(os.path.join(ROOT, "idiomas", "es.json"), encoding="utf-8"))
+    except Exception:
+        es = {}
+    for g in games:                                  # etiquetas: avisa si falta alguna o su traducción
+        if not g["tags"]:
+            print(f"  ! {g['id']}: sin etiquetas (campo \"tags\" en su game.json)")
+        for tg in g["tags"]:
+            if "tag." + tg not in es:
+                print(f"  ! {g['id']}: la etiqueta «{tg}» no tiene traducción (clave tag.{tg} en idiomas/es.json y en.json)")
     games.sort(key=lambda g: (g["order"], g["title"].lower()))
     for g in games:
         g.pop("order")

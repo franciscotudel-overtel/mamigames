@@ -3,5 +3,8 @@
   "description": "Junta 3 fichas iguales antes de llenar los huecos",
   "emoji": "🐟",
   "color": "#0891b2",
-  "order": 3
+  "order": 3,
+  "tags": [
+    "reflejos"
+  ]
 }

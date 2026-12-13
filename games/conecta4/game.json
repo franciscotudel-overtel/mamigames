@@ -4,5 +4,11 @@
   "emoji": "🔴",
   "color": "#2563eb",
   "order": 20,
-  "added": "2026-12-13"
+  "added": "2026-12-13",
+  "tags": [
+    "tablero",
+    "estrategia",
+    "maquina",
+    "clasico"
+  ]
 }

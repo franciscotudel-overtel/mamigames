@@ -40,7 +40,14 @@
       <button class="tab" role="tab" data-tab="fav"><span data-i18n="app.tabFav">⭐ Favoritos</span><span class="n"></span></button>
       <button class="tab" role="tab" data-tab="all"><span data-i18n="app.tabAll">Todos</span><span class="n"></span></button>
       <button class="tab" role="tab" data-tab="new"><span data-i18n="app.tabNew">🆕 Nuevos</span><span class="n"></span></button>
+      <button class="tab" role="tab" data-tab="find"><span data-i18n="app.tabFind">🔎 Buscar</span><span class="n"></span></button>
     </nav>
+    <section id="finder" class="finder" hidden>
+      <input id="q" type="search" autocomplete="off" enterkeyhint="search" data-i18n-attr="placeholder:app.buscarPh" placeholder="Buscar juego o etiqueta…">
+      <p class="cloud-title" data-i18n="app.etiquetas">Etiquetas (toca para filtrar)</p>
+      <div id="cloud" class="cloud"></div>
+      <p id="fcount" class="hint"></p>
+    </section>
     <section id="grid" class="grid" role="tabpanel" aria-label="Juegos" data-i18n-attr="aria-label:app.games"></section>
     <div id="tab-empty" class="hint tab-empty" hidden>
       <p id="tab-empty-text"></p>
@@ -137,6 +144,14 @@
         <p data-i18n-html="creditos.mah.repo_html"></p>
         <p data-i18n-html="creditos.mah.licencia_html"></p>
         <p class="cr-mod" data-i18n="creditos.mah.cambios"></p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🔗 <span data-i18n="game.tuberia.title">Tubería</span></h3>
+        <p data-i18n-html="creditos.zip.autor_html"></p>
+        <p data-i18n-html="creditos.zip.repo_html"></p>
+        <p data-i18n-html="creditos.zip.licencia_html"></p>
+        <p class="cr-mod" data-i18n="creditos.zip.cambios"></p>
       </article>
 
       <article class="cr-card">

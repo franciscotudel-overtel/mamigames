@@ -3,5 +3,11 @@
   "description": "Baraja española: solo o en parejas contra la máquina",
   "emoji": "🂡",
   "color": "#b45309",
-  "order": 8
+  "order": 8,
+  "tags": [
+    "cartas",
+    "estrategia",
+    "maquina",
+    "clasico"
+  ]
 }

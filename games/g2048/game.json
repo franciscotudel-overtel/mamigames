@@ -4,5 +4,10 @@
   "emoji": "🔢",
   "color": "#f59e0b",
   "order": 15,
-  "added": "2026-12-13"
+  "added": "2026-12-13",
+  "tags": [
+    "numeros",
+    "logica",
+    "puzles"
+  ]
 }
