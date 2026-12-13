@@ -98,6 +98,9 @@ Los favoritos se guardan en el propio dispositivo (cada tablet o móvil tiene lo
 ## Simon dice y Conecta 4 / tres en raya
 Juegos propios (`games/simon`, `games/conecta4`). Simon: secuencias que crecen, velocidad «Pausado/Normal», tres intentos, botón «Ver otra vez», sonidos generados con Web Audio. Conecta 4 y tres en raya: contra la máquina (fácil/normal), elegir quién empieza, deshacer, marcador de ganadas/empates/perdidas guardado en el dispositivo.
 
+## Crucigrama
+`games/crucigrama/` (juego propio). Las palabras y sus pistas están en `palabras.js` (lista `window.CRUCI_WORDS`, pares `["PALABRA","pista"]`, de 4 o 5 letras, sin tildes y con Ñ). Para añadir palabras basta con añadir pares a esa lista. El generador coloca palabras cruzadas al azar en cada partida; los niveles (palabras, tamaño máximo y letras ya puestas) están en la constante `LV` de `crucigrama.js`. Las pistas están solo en español.
+
 ## Mahjong (ffalt/mah)
 `games/mahjong/` es la compilación de producción de https://github.com/ffalt/mah (MIT, aplicación Angular). No se modifica el código: solo `index.html` incluye un pequeño script para que siga el idioma de la pantalla principal. Para actualizarlo: `npm install && npx ng build --configuration production --aot --base-href "./"` en el proyecto original y copiar el contenido de `dist/` sobre `games/mahjong/` (conservando `game.json` y el script de idioma de `index.html`). Ocupa unos 12 MB.
 

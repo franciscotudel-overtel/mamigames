@@ -1,5 +1,5 @@
 self.PRECACHE = {
- "version": "82e21b12de",
+ "version": "5a94c3dedc",
  "files": [
   "./",
   "app.css",
@@ -68,6 +68,10 @@ self.PRECACHE = {
   "games/conecta4/conecta4.css",
   "games/conecta4/conecta4.js",
   "games/conecta4/index.html",
+  "games/crucigrama/crucigrama.css",
+  "games/crucigrama/crucigrama.js",
+  "games/crucigrama/index.html",
+  "games/crucigrama/palabras.js",
   "games/floodit/floodit.css",
   "games/floodit/floodit.js",
   "games/floodit/index.html",

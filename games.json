@@ -218,5 +218,16 @@
     "path": "games/conecta4/index.html",
     "external": false,
     "added": "2026-12-13"
+  },
+  {
+    "id": "crucigrama",
+    "title": "Crucigrama",
+    "description": "Pasatiempo de palabras cruzadas de 4 y 5 letras, en tres niveles",
+    "emoji": "✏️",
+    "color": "#059669",
+    "icon": null,
+    "path": "games/crucigrama/index.html",
+    "external": false,
+    "added": "2026-12-13"
   }
 ]
