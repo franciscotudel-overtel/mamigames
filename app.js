@@ -227,6 +227,19 @@
   /* ---------- Barra superior ---------- */
   $('bar-home').onclick = () => { menu.hidden = false; };
   $('bar-menu').onclick = toggleFullscreen;
+  /* silencio: se guarda en localStorage ("mute"); los juegos lo reciben por el evento "storage" (ver games/_shared/mute.js) */
+  const isMuted = () => { try { return localStorage.getItem('mute') === '1'; } catch (e) { return false; } };
+  function paintMute() {
+    const m = isMuted(), b = $('bar-mute');
+    b.textContent = m ? '🔇' : '🔊';
+    const k = m ? 'app.unmute' : 'app.mute'; b.setAttribute('aria-label', t(k)); b.title = t(k);
+  }
+  $('bar-mute').onclick = () => {
+    try { localStorage.setItem('mute', isMuted() ? '0' : '1'); } catch (e) {}
+    try { const w = $('frame').contentWindow; if (w && w.GameMute) w.GameMute.set(isMuted()); } catch (e) {}
+    paintMute();
+  };
+  paintMute();
   if (!showFs) $('bar-menu').style.visibility = 'hidden';
 
   /* ---------- Instalación ---------- */
@@ -263,7 +276,7 @@
       sel.onchange = () => I18N.setLang(sel.value);
     });
     I18N.onChange(() => {
-      render();
+      paintMute(); render();
       if (current) { $('menu-title').textContent = gt(current, 'title'); $('bar-title').textContent = gt(current, 'title'); }
     });
   }

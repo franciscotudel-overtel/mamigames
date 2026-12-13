@@ -98,6 +98,9 @@ Los favoritos se guardan en el propio dispositivo (cada tablet o móvil tiene lo
 ## Simon dice y Conecta 4 / tres en raya
 Juegos propios (`games/simon`, `games/conecta4`). Simon: secuencias que crecen, velocidad «Pausado/Normal», tres intentos, botón «Ver otra vez», sonidos generados con Web Audio. Conecta 4 y tres en raya: contra la máquina (fácil/normal), elegir quién empieza, deshacer, marcador de ganadas/empates/perdidas guardado en el dispositivo.
 
+## Silenciar el sonido
+La barra superior de cualquier juego tiene un botón 🔊/🔇 que silencia o activa el sonido de todos los juegos (se recuerda en el dispositivo). Funciona con `games/_shared/mute.js`, que debe ser **el primer script** del `<head>` de cada juego: `<script src="../_shared/mute.js"></script>`. Al añadir un juego nuevo, ponlo también.
+
 ## Crucigrama
 `games/crucigrama/` (juego propio). Las palabras y sus pistas están en `palabras.js` (lista `window.CRUCI_WORDS`, pares `["PALABRA","pista"]`, de 4 o 5 letras, sin tildes y con Ñ). Para añadir palabras basta con añadir pares a esa lista. El generador coloca palabras cruzadas al azar en cada partida; los niveles (palabras, tamaño máximo y letras ya puestas) están en la constante `LV` de `crucigrama.js`. Las pistas están solo en español.
 

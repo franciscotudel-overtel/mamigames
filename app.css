@@ -269,3 +269,5 @@ select.chip option { color: #1f1235; }
 .tab.on .n { background: rgba(59,7,100,.14); }
 .tab-empty { text-align: center; font-size: 18px; }
 .tab-empty .chip { margin-top: 6px; }
+
+#bar-mute { font-size: 19px !important; }

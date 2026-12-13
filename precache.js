@@ -1,5 +1,5 @@
 self.PRECACHE = {
- "version": "5a94c3dedc",
+ "version": "15ac7c9a0b",
  "files": [
   "./",
   "app.css",
@@ -13,6 +13,7 @@ self.PRECACHE = {
   "games/_shared/LICENSE-mah.txt",
   "games/_shared/LICENSE-tvanas-html5-games.txt",
   "games/_shared/i18n.js",
+  "games/_shared/mute.js",
   "games/_shared/scalefit.js",
   "games/_shared/simple.css",
   "games/_shared/theme.css",
