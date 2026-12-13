@@ -196,5 +196,27 @@
     "path": "games/mahjong/index.html",
     "external": false,
     "added": "2026-12-13"
+  },
+  {
+    "id": "simon",
+    "title": "Simon dice",
+    "description": "Repite la secuencia de colores y sonidos, cada vez un poco más larga",
+    "emoji": "🎵",
+    "color": "#0891b2",
+    "icon": null,
+    "path": "games/simon/index.html",
+    "external": false,
+    "added": "2026-12-13"
+  },
+  {
+    "id": "conecta4",
+    "title": "Conecta 4 y tres en raya",
+    "description": "Partidas cortas y tranquilas contra la máquina",
+    "emoji": "🔴",
+    "color": "#2563eb",
+    "icon": null,
+    "path": "games/conecta4/index.html",
+    "external": false,
+    "added": "2026-12-13"
   }
 ]

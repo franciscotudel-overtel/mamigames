@@ -95,6 +95,9 @@ Tres pestañas arriba, con el número de juegos de cada una:
 - **🆕 Nuevos:** los juegos con `added` de los últimos 30 días (cambia `NEW_DAYS` en `app.js`), el más reciente primero.
 Los favoritos se guardan en el propio dispositivo (cada tablet o móvil tiene los suyos).
 
+## Simon dice y Conecta 4 / tres en raya
+Juegos propios (`games/simon`, `games/conecta4`). Simon: secuencias que crecen, velocidad «Pausado/Normal», tres intentos, botón «Ver otra vez», sonidos generados con Web Audio. Conecta 4 y tres en raya: contra la máquina (fácil/normal), elegir quién empieza, deshacer, marcador de ganadas/empates/perdidas guardado en el dispositivo.
+
 ## Mahjong (ffalt/mah)
 `games/mahjong/` es la compilación de producción de https://github.com/ffalt/mah (MIT, aplicación Angular). No se modifica el código: solo `index.html` incluye un pequeño script para que siga el idioma de la pantalla principal. Para actualizarlo: `npm install && npx ng build --configuration production --aot --base-href "./"` en el proyecto original y copiar el contenido de `dist/` sobre `games/mahjong/` (conservando `game.json` y el script de idioma de `index.html`). Ocupa unos 12 MB.
 

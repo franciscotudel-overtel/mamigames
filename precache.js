@@ -1,5 +1,5 @@
 self.PRECACHE = {
- "version": "60b8be72da",
+ "version": "3310972b32",
  "files": [
   "./",
   "app.css",
@@ -65,6 +65,9 @@ self.PRECACHE = {
   "games/candy-crash/assets/songs/Candy%20Crush%20Loop5.mp3",
   "games/candy-crash/index.html",
   "games/candy-crash/styles.css",
+  "games/conecta4/conecta4.css",
+  "games/conecta4/conecta4.js",
+  "games/conecta4/index.html",
   "games/floodit/floodit.css",
   "games/floodit/floodit.js",
   "games/floodit/index.html",
@@ -636,6 +639,9 @@ self.PRECACHE = {
   "games/puzzle/index.html",
   "games/puzzle/puzzle.css",
   "games/puzzle/puzzle.js",
+  "games/simon/index.html",
+  "games/simon/simon.css",
+  "games/simon/simon.js",
   "games/snakeit/index.html",
   "games/snakeit/snakeit.css",
   "games/snakeit/snakeit.js",
