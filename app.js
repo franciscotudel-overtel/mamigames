@@ -92,15 +92,34 @@
 
   function fill(el, list, animate) { el.innerHTML = ''; list.forEach((g, i) => el.appendChild(card(g, i, animate))); }
 
+  /* pestañas: Favoritos (al arrancar), Todos (A–Z) y Nuevos */
+  let tab = 'fav';
+  function setTab(x) { tab = x; render(); }
+  document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+  $('tab-empty-btn').addEventListener('click', () => setTab('all'));
+
   function render(animate = true) {
     $('empty').hidden = games.length > 0;
     const all = games.slice().sort(byTitle);
-    const fav = all.filter(g => favs.has(g.id));
-    const nw = games.filter(isNew).sort((a, b) => addedTime(b) - addedTime(a) || byTitle(a, b));
-    $('sec-fav').hidden = !fav.length;
-    $('sec-new').hidden = !nw.length;
-    $('h-all').hidden = !fav.length && !nw.length;   // sin otras listas, el título sobra
-    fill($('grid-fav'), fav, animate); fill($('grid-new'), nw, animate); fill(grid, all, animate);
+    const lists = {
+      fav: all.filter(g => favs.has(g.id)),
+      all,
+      new: games.filter(isNew).sort((a, b) => addedTime(b) - addedTime(a) || byTitle(a, b))
+    };
+    document.querySelectorAll('.tab').forEach(b => {
+      const on = b.dataset.tab === tab;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', on);
+      let c = b.querySelector('.n'); if (!c) { c = document.createElement('span'); c.className = 'n'; b.appendChild(c); }
+      c.textContent = lists[b.dataset.tab].length;
+    });
+    const list = lists[tab];
+    fill(grid, list, animate);
+    const none = !list.length && games.length > 0;
+    $('tab-empty').hidden = !none;
+    if (none) {
+      $('tab-empty-text').innerHTML = t(tab === 'fav' ? 'app.favEmpty_html' : 'app.newEmpty_html');
+      $('tab-empty-btn').hidden = tab !== 'fav';
+    }
   }
 
   async function loadGames() {
@@ -111,6 +130,7 @@
     } catch (e) {
       games = [];
     }
+    if (!favs.size) tab = 'all'; /* sin favoritos todavía: se empieza en «Todos» */
     render();
     const id = decodeURIComponent(location.hash.slice(1));
     if (id && games.some(g => g.id === id)) openGame(id, false);

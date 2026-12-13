@@ -185,5 +185,16 @@
     "path": "games/brisca/index.html",
     "external": false,
     "added": "2026-12-13"
+  },
+  {
+    "id": "mahjong",
+    "title": "Mahjong",
+    "description": "Quita las parejas de fichas iguales hasta vaciar el tablero",
+    "emoji": "🀄",
+    "color": "#b91c1c",
+    "icon": null,
+    "path": "games/mahjong/index.html",
+    "external": false,
+    "added": "2026-12-13"
   }
 ]

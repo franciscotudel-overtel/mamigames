@@ -88,10 +88,15 @@ Copia las fotos en `games/puzzle/fotos/` (jpg, png o webp; mejor cuadradas o cas
 
 Todos los textos están en la carpeta `idiomas/` (un archivo por idioma: español e inglés). Para traducir o añadir un idioma, mira `idiomas/LEEME.md`. Al crear un juego nuevo, pon sus textos allí y añade sus claves `game.<id>.title` y `game.<id>.desc`.
 
-## Pantalla principal: favoritos y novedades
-- **Favoritos:** cada tarjeta tiene una estrella (☆/★). Los favoritos aparecen arriba, en «Mis favoritos», y se guardan en el propio dispositivo (cada tablet o móvil tiene los suyos).
-- **Novedades:** los juegos con `added` de los últimos 30 días (cambia `NEW_DAYS` en `app.js` si quieres otro plazo).
-- **Todos los juegos (A–Z):** la lista completa ordenada alfabéticamente.
+## Pantalla principal: pestañas
+Tres pestañas arriba, con el número de juegos de cada una:
+- **⭐ Favoritos:** es la que se ve al arrancar. Si todavía no hay ningún favorito, se arranca en «Todos».
+- **Todos:** todos los juegos por orden alfabético (según el idioma elegido). Cada tarjeta tiene una estrella (☆/★) para añadirla o quitarla de favoritos.
+- **🆕 Nuevos:** los juegos con `added` de los últimos 30 días (cambia `NEW_DAYS` en `app.js`), el más reciente primero.
+Los favoritos se guardan en el propio dispositivo (cada tablet o móvil tiene los suyos).
+
+## Mahjong (ffalt/mah)
+`games/mahjong/` es la compilación de producción de https://github.com/ffalt/mah (MIT, aplicación Angular). No se modifica el código: solo `index.html` incluye un pequeño script para que siga el idioma de la pantalla principal. Para actualizarlo: `npm install && npx ng build --configuration production --aot --base-href "./"` en el proyecto original y copiar el contenido de `dist/` sobre `games/mahjong/` (conservando `game.json` y el script de idioma de `index.html`). Ocupa unos 12 MB.
 
 ## Juegos de Thijs van As y Wordle
 - Rompeladrillos (BrickIt) y Rebota y sube (BounceIt) usan el código original, escalado a la pantalla con `games/_shared/scalefit.js`; los textos que dibujan en el canvas se traducen con `lang.js` de cada juego (si cambias un texto en `idiomas/*.json`, ese `lang.js` lo recoge solo).

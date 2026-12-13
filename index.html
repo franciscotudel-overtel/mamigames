@@ -36,18 +36,16 @@
       </div>
     </header>
 
-    <section id="sec-fav" class="sec" hidden>
-      <h2 data-i18n="app.favs">⭐ Mis favoritos</h2>
-      <div id="grid-fav" class="grid"></div>
-    </section>
-    <section id="sec-new" class="sec" hidden>
-      <h2 data-i18n="app.new">🆕 Novedades</h2>
-      <div id="grid-new" class="grid"></div>
-    </section>
-    <section class="sec">
-      <h2 id="h-all" data-i18n="app.all">Todos los juegos (A–Z)</h2>
-      <div id="grid" class="grid" aria-label="Juegos" data-i18n-attr="aria-label:app.games"></div>
-    </section>
+    <nav id="tabs" class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="fav"><span data-i18n="app.tabFav">⭐ Favoritos</span><span class="n"></span></button>
+      <button class="tab" role="tab" data-tab="all"><span data-i18n="app.tabAll">Todos</span><span class="n"></span></button>
+      <button class="tab" role="tab" data-tab="new"><span data-i18n="app.tabNew">🆕 Nuevos</span><span class="n"></span></button>
+    </nav>
+    <section id="grid" class="grid" role="tabpanel" aria-label="Juegos" data-i18n-attr="aria-label:app.games"></section>
+    <div id="tab-empty" class="hint tab-empty" hidden>
+      <p id="tab-empty-text"></p>
+      <button id="tab-empty-btn" class="chip" data-i18n="app.verTodos">Ver todos los juegos</button>
+    </div>
 
     <p id="ios-hint" class="hint" data-i18n-html="app.iosHint_html" hidden>Para instalarla en el iPad/iPhone: pulsa <b>Compartir</b> <span aria-hidden="true">⬆️</span> y luego <b>«Añadir a pantalla de inicio»</b>.</p>
     <p class="hint" data-i18n-html="app.creditsNote_html">Los juegos son obra de sus autores originales. <a href="#creditos" id="link-credits">Ver créditos y licencias</a></p>
@@ -131,6 +129,14 @@
         <p data-i18n-html="creditos.g2048.repo_html"></p>
         <p data-i18n-html="creditos.g2048.licencia_html"></p>
         <p class="cr-mod" data-i18n="creditos.g2048.cambios"></p>
+      </article>
+
+      <article class="cr-card">
+        <h3>🀄 <span data-i18n="game.mahjong.title">Mahjong</span></h3>
+        <p data-i18n-html="creditos.mah.autor_html"></p>
+        <p data-i18n-html="creditos.mah.repo_html"></p>
+        <p data-i18n-html="creditos.mah.licencia_html"></p>
+        <p class="cr-mod" data-i18n="creditos.mah.cambios"></p>
       </article>
 
       <article class="cr-card">
