@@ -1,5 +1,5 @@
 self.PRECACHE = {
- "version": "15ac7c9a0b",
+ "version": "e466aa7db0",
  "files": [
   "./",
   "app.css",
@@ -9,9 +9,8 @@ self.PRECACHE = {
   "games/10block/assets/game.js",
   "games/10block/assets/skin.css",
   "games/10block/index.html",
-  "games/_shared/LICENSE-2048.txt",
-  "games/_shared/LICENSE-mah.txt",
-  "games/_shared/LICENSE-tvanas-html5-games.txt",
+  "games/_shared/cartas/Baraja_espa%C3%B1ola_completa.png",
+  "games/_shared/cartas/cartas.json",
   "games/_shared/i18n.js",
   "games/_shared/mute.js",
   "games/_shared/scalefit.js",
@@ -79,8 +78,6 @@ self.PRECACHE = {
   "games/g2048/g2048.css",
   "games/g2048/g2048.js",
   "games/g2048/index.html",
-  "games/guinote/cartas.json",
-  "games/guinote/cartas/Baraja_espa%C3%B1ola_completa.png",
   "games/guinote/guinote.css",
   "games/guinote/guinote.js",
   "games/guinote/index.html",

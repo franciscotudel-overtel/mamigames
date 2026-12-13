@@ -81,7 +81,7 @@
   }
   async function initDecks() {
     await I18N.ready;
-    let lista = []; try { lista = (await (await fetch('cartas.json')).json()).barajas || []; } catch (e) {}
+    let lista = []; try { lista = ((await (await fetch('../_shared/cartas/cartas.json')).json()).barajas || []).map(u => '../_shared/cartas/' + u); } catch (e) {}
     if (!lista.length) return applyDeck('svg');
     const seg = $('seg-deck'); $('opt-deck').hidden = false;
     for (const [v, t] of [['svg', tt('guinote.dibujadas')], ...lista.map(u => [u, '🖼️ ' + decodeURIComponent(u.split('/').pop().replace(/\.[^.]+$/, ''))])]) {

@@ -72,12 +72,17 @@ def main():
     games, files = [], list(SHELL) + comprobar_idiomas()
     if not os.path.isdir(GAMES_DIR):
         sys.exit("No existe la carpeta games/")
+    cdir = os.path.join(GAMES_DIR, "_shared", "cartas")   # barajas (tileset) compartidas por Guiñote y Brisca
+    if os.path.isdir(cdir):
+        bar = sorted(fn for fn in os.listdir(cdir) if fn.lower().endswith((".png", ".jpg", ".jpeg", ".webp", ".avif")))
+        with open(os.path.join(cdir, "cartas.json"), "w", encoding="utf-8") as f:
+            json.dump({"barajas": bar}, f, ensure_ascii=False, indent=1)
     for name in sorted(os.listdir(GAMES_DIR)):
         gdir = os.path.join(GAMES_DIR, name)
         cfg_path = os.path.join(gdir, "game.json")
         if name.startswith("_"):      # carpetas compartidas (p. ej. _shared): se guardan sin ser juegos
             for dp, _, fns in os.walk(gdir):
-                files += [rel(os.path.join(dp, fn)) for fn in fns]
+                files += [rel(os.path.join(dp, fn)) for fn in fns if not fn.endswith(".txt")]
             continue
         if not os.path.isdir(gdir) or not os.path.isfile(cfg_path):
             if os.path.isdir(gdir):
@@ -96,11 +101,6 @@ def main():
                           if fn.lower().endswith((".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif")))
             with open(os.path.join(gdir, "fotos.json"), "w", encoding="utf-8") as f:
                 json.dump({"fotos": imgs}, f, ensure_ascii=False, indent=1)
-        cdir = os.path.join(gdir, "cartas")         # barajas (tileset) opcionales: cartas/*.png|jpg|webp
-        if os.path.isdir(cdir) and not external:
-            bar = sorted("cartas/" + fn for fn in os.listdir(cdir) if fn.lower().endswith((".png", ".jpg", ".jpeg", ".webp", ".avif")))
-            with open(os.path.join(gdir, "cartas.json"), "w", encoding="utf-8") as f:
-                json.dump({"barajas": bar}, f, ensure_ascii=False, indent=1)
         excl = DEFAULT_EXCLUDE + cfg.get("exclude", [])
         for dp, _, fns in ([] if external else os.walk(gdir)):
             for fn in fns:

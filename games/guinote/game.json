@@ -3,8 +3,5 @@
   "description": "Baraja española: solo o en parejas contra la máquina",
   "emoji": "🂡",
   "color": "#b45309",
-  "order": 8,
-  "exclude": [
-    "cartas/*.txt"
-  ]
+  "order": 8
 }
